@@ -43,7 +43,16 @@ async function prerenderRoutes() {
     preview: { port: PORT, strictPort: true, host: '127.0.0.1' },
     logLevel: 'warn',
   })
-  const browser = await puppeteer.launch({ headless: true })
+  // Some hosts (Vercel's build image) lack the libraries Chrome needs. Skip the prerender then, so the
+  // site still deploys as the SPA shell. The warning stays in the build log.
+  let browser
+  try {
+    browser = await puppeteer.launch({ headless: true })
+  } catch (err) {
+    console.warn(`[prerender] Chrome could not start, so pages are not prerendered: ${String(err).split('\n')[0]}`)
+    server.httpServer.close()
+    return
+  }
   try {
     const page = await browser.newPage()
     // Reduced motion gives a static DOM: no GSAP inline styles are captured in the snapshot
