@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+/*
+ * PAUSA palette. Light is the default. Dark follows the system unless data-theme="light" is set,
+ * and data-theme="dark" forces it.
+ *
+ * Contrast: the brand ember (#D9793A) only reaches about 2.7:1 on cream, below AA for text.
+ * Ember text uses --ember-deep (#A24F1F, about 5:1 on cream). The brand ember is kept for
+ * shapes, hover fills and decorative lines.
+ */
+:root {
+  --paper: #f5efe4;
+  --ink: #1e1a17;
+  --ink-muted: #3f3832;
+  --olive: #5e6b4a;
+  --sage: #a9b88f;
+  --rose: #d9b9b0;
+  --maroon: #7a2e4a;
+  --ember: #d9793a;
+  --ember-deep: #a24f1f;
+  --matcha: #a8c97a;
+  --surface: #fbf7ef;
+  --line: rgb(30 26 23 / 0.28);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-olive: var(--olive);
+  --color-sage: var(--sage);
+  --color-rose: var(--rose);
+  --color-maroon: var(--maroon);
+  --color-ember: var(--ember);
+  --color-ember-deep: var(--ember-deep);
+  --color-matcha: var(--matcha);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+
+  /* shadcn token names, restyled to the palette */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-secondary: var(--olive);
+  --color-secondary-foreground: var(--paper);
+  --color-muted: var(--rose);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--sage);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--maroon);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--ink);
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* clip, not hidden: blocks sideways scrolling on iOS Safari without making a scroll container */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Arch as the core shape: image masks, buttons and frames */
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+
+
+/* Paper grain: static SVG, no animation */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Slow marquee for tagline strip. Paused on hover, off under reduced motion. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Arch-logo stroke draw. Paths carry pathLength="1". */
+@keyframes arch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.arch-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arch-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: top 0.2s var(--ease-soft);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .arch-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

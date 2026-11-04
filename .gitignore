@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+
+# Raw Instagram export: contains account metadata. Not deployed.
+/DATA/
+# Design-skill working files (screenshots and reports)
+.taste-skill/
