@@ -37,7 +37,9 @@ test('gallery videos never play on their own and load only when pressed', async 
   expect(await clip.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true)
 
   // Pressing play loads and starts it
-  await page.getByRole('button', { name: 'Play clip: Espresso pouring into a measuring glass' }).click()
+  await page
+    .getByRole('button', { name: 'Play clip: Espresso pouring into a measuring glass' })
+    .click()
   await expect.poll(() => requested.some((u) => u.includes('gallery-espresso-pour'))).toBe(true)
 })
 

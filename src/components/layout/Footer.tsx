@@ -26,7 +26,7 @@ export function Footer() {
               href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-ember-deep"
+              className="mt-5 inline-flex min-h-11 min-w-11 items-center gap-2 text-sm underline underline-offset-4 hover:text-ember-deep"
             >
               <InstagramIcon className="size-4" />
               Instagram
@@ -38,13 +38,19 @@ export function Footer() {
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:flex-col md:items-start md:justify-start">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="hover:text-ember-deep">
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-11 min-w-11 items-center hover:text-ember-deep"
+                  >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/visit" className="hover:text-ember-deep">
+                <Link
+                  to="/visit"
+                  className="inline-flex min-h-11 min-w-11 items-center hover:text-ember-deep"
+                >
                   Visit &amp; directions
                 </Link>
               </li>
@@ -60,17 +66,23 @@ export function Footer() {
             </p>
             <address className="mt-4 not-italic leading-relaxed">{addressLine}</address>
             <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
-              <a href={telUrl()} className="underline underline-offset-4 hover:text-ember-deep">
+              <a
+                href={telUrl()}
+                className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-ember-deep"
+              >
                 {site.phone.display}
               </a>
-              <a href={mailUrl()} className="underline underline-offset-4 hover:text-ember-deep">
+              <a
+                href={mailUrl()}
+                className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-ember-deep"
+              >
                 Email
               </a>
               <a
                 href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:text-ember-deep"
+                className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 hover:text-ember-deep"
               >
                 Directions
               </a>

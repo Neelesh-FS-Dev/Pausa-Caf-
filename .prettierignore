@@ -6,3 +6,8 @@ test-results
 package-lock.json
 src/assets
 DATA
+
+# Tooling folders that are not this app
+.agents/
+.claude/
+.taste-skill/
