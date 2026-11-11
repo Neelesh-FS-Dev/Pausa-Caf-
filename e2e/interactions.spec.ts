@@ -148,6 +148,30 @@ test('a reload keeps the scroll position', async ({ page, isMobile }) => {
     .toBeGreaterThan(1000)
 })
 
+test('leaving a page fades it out before the next one enters', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop navigation bar')
+  // Hold the menu route's code back, so the old page is still on screen while the next route loads
+  await page.route('**/assets/Menu-*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 900))
+    await route.continue()
+  })
+  await page.goto('/')
+  await expect(page.locator('main h1').first()).toBeVisible()
+  await page
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Menu' })
+    .click()
+  const outgoing = page.locator('main > div').first()
+  await expect
+    .poll(() => outgoing.evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 1500 })
+    .toBeLessThan(0.5)
+  await expect(page).toHaveURL(/\/menu$/)
+  await expect(
+    page.getByRole('heading', { name: 'Coffee & plates' }).or(page.locator('main h1').first()),
+  ).toBeVisible()
+  await expect(outgoing).toHaveCSS('opacity', '1')
+})
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 

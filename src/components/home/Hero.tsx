@@ -75,7 +75,8 @@ export function Hero() {
         </div>
 
         {/* Two arches: the moving cosy corner is the main frame, a still sits across its corner */}
-        <div data-hero-fade className="relative mx-auto w-full max-w-sm md:max-w-md lg:max-w-lg">
+        {/* Not part of the hero fade: the poster is the LCP image and must paint with the HTML */}
+        <div className="relative mx-auto w-full max-w-sm md:max-w-md lg:max-w-lg">
           <ArchFrame className="relative z-10">
             <div className="relative">
               {video && (

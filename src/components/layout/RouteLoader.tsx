@@ -8,7 +8,7 @@ export function RouteLoader({ overlay = false }: { overlay?: boolean }) {
       role="status"
       aria-label="Loading PAUSA"
       className={cn(
-        'flex items-center justify-center bg-paper text-ink',
+        'route-veil flex items-center justify-center bg-paper text-ink',
         overlay ? 'fixed inset-0 z-[80]' : 'min-h-[70svh]',
       )}
     >
