@@ -16,7 +16,7 @@ export function Footer() {
   const { state } = useOpenNow()
 
   return (
-    <footer className="mt-24 bg-surface">
+    <footer className="mt-24">
       <Container as="div" className="py-14 md:text-left">
         <div className="grid gap-12 md:grid-cols-[1fr_1fr_1.2fr] md:gap-10">
           <div className="flex flex-col items-center md:items-start">

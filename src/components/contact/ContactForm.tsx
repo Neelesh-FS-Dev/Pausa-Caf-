@@ -86,7 +86,7 @@ export function ContactForm() {
 
   if (status === 'done') {
     return (
-      <div role="status" className="rounded-card bg-surface p-8">
+      <div role="status" className="rounded-card bg-sage/30 p-8">
         <p className="font-display text-3xl">Thank you. We&rsquo;ll be in touch soon.</p>
         <p className="mt-3 text-ink-muted">For anything urgent, WhatsApp us directly.</p>
         <Button variant="link" className="mt-4 px-0" onClick={() => setStatus('idle')}>
