@@ -1,4 +1,9 @@
-import { createBrowserRouter, isRouteErrorResponse, RouterProvider, useRouteError } from 'react-router'
+import {
+  createBrowserRouter,
+  isRouteErrorResponse,
+  RouterProvider,
+  useRouteError,
+} from 'react-router'
 import type { ComponentType } from 'react'
 import { routeModules } from '@/lib/routeModules'
 import RootLayout from '@/components/layout/RootLayout'
@@ -33,6 +38,7 @@ const router = createBrowserRouter([
       { index: true, ...page(routeModules['/']!) },
       { path: 'menu', ...page(routeModules['/menu']!) },
       { path: 'gallery', ...page(routeModules['/gallery']!) },
+      { path: 'space', ...page(routeModules['/space']!) },
       { path: 'story', ...page(routeModules['/story']!) },
       { path: 'visit', ...page(routeModules['/visit']!) },
       { path: 'events', ...page(routeModules['/events']!) },

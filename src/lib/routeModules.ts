@@ -6,6 +6,7 @@ export const routeModules: Record<string, () => Promise<{ default: ComponentType
   '/': () => import('@/routes/Home'),
   '/menu': () => import('@/routes/Menu'),
   '/gallery': () => import('@/routes/Gallery'),
+  '/space': () => import('@/routes/Space'),
   '/story': () => import('@/routes/Story'),
   '/visit': () => import('@/routes/Visit'),
   '/events': () => import('@/routes/Events'),

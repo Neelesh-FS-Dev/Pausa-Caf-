@@ -10,7 +10,15 @@ import { prefetchRoute } from '@/lib/routeModules'
 import { EASE_ENTER, STAGGER } from '@/lib/motion'
 
 /** Full-screen cream overlay with staggered serif links. Smooth scroll pauses while open. */
-export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function MobileMenu({
+  open,
+  onOpenChange,
+  onCloseFocus,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onCloseFocus?: () => void
+}) {
   const lenis = useLenis()
   const reduced = useReducedMotion()
   const { pathname } = useLocation()
@@ -33,6 +41,10 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         id="mobile-menu"
+        onCloseAutoFocus={(e) => {
+          e.preventDefault()
+          onCloseFocus?.()
+        }}
         className="inset-0 flex flex-col bg-paper px-6 pb-10 pt-24 text-ink"
       >
         <DialogTitle className="sr-only">Site menu</DialogTitle>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,7 @@ export function Navbar() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -30,8 +31,11 @@ export function Navbar() {
         solid ? 'bg-paper' : 'bg-transparent',
       )}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-10">
-        <Link to="/" aria-label="PAUSA, home" className="flex items-center gap-2">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-10"
+      >
+        <Link to="/" aria-label="PAUSA, home" className="flex min-h-11 items-center gap-2">
           <Logo variant="wordmark" className="h-6 w-auto" />
         </Link>
 
@@ -57,11 +61,16 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link to="/visit" onPointerEnter={() => prefetchRoute('/visit')} onFocus={() => prefetchRoute('/visit')}>
+            <Link
+              to="/visit"
+              onPointerEnter={() => prefetchRoute('/visit')}
+              onFocus={() => prefetchRoute('/visit')}
+            >
               Visit
             </Link>
           </Button>
           <Button
+            ref={menuButton}
             variant="ghost"
             size="icon"
             className="md:hidden"
@@ -74,7 +83,11 @@ export function Navbar() {
           </Button>
         </div>
       </nav>
-      <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} />
+      <MobileMenu
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+        onCloseFocus={() => menuButton.current?.focus()}
+      />
     </header>
   )
 }

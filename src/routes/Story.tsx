@@ -3,12 +3,11 @@ import { Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { Parallax } from '@/components/animations/Parallax'
 import { RevealOnScroll } from '@/components/animations/RevealOnScroll'
-import { ArchImage } from '@/components/shared/ArchImage'
 import { BrandVideo } from '@/components/shared/BrandVideo'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { Seo } from '@/components/shared/Seo'
 import { Button } from '@/components/ui/button'
-import { spaceCards, storyTimeline, storyValues } from '@/lib/data/content'
+import { storyTimeline, storyValues } from '@/lib/data/content'
 import { videoById } from '@/lib/data/videos'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -50,7 +49,11 @@ export default function Story() {
       </Helmet>
 
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-32 sm:px-6 lg:px-10">
-        <SectionHeading as="h1" title="A café built for slowing down" script="founder's note, coming soon" />
+        <SectionHeading
+          as="h1"
+          title="A café built for slowing down"
+          script="founder's note, coming soon"
+        />
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-5 text-lg text-ink-muted">
             <p>TODO: founder-led story. Why PAUSA exists, in the founder&rsquo;s own words.</p>
@@ -65,11 +68,19 @@ export default function Story() {
       </div>
 
       {clip && (
-        <section aria-label="Behind the build" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-[0.9fr_1.1fr] lg:px-10">
+        <section
+          aria-label="Behind the build"
+          className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-[0.9fr_1.1fr] lg:px-10"
+        >
           <div>
             <div ref={clipFrame} className="[clip-path:inset(0%_0%_0%_0%_round_999px_999px_0_0)]">
               <Parallax className="arch aspect-[9/16] w-full max-w-sm">
-                <BrandVideo video={clip} mode="loop" className="arch size-full" sizes="(min-width: 768px) 40vw, 90vw" />
+                <BrandVideo
+                  video={clip}
+                  mode="loop"
+                  className="arch size-full"
+                  sizes="(min-width: 768px) 40vw, 90vw"
+                />
               </Parallax>
             </div>
           </div>
@@ -83,7 +94,10 @@ export default function Story() {
         </section>
       )}
 
-      <section aria-labelledby="values-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10">
+      <section
+        aria-labelledby="values-title"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10"
+      >
         <h2 id="values-title" className="font-display text-3xl">
           What we value
         </h2>
@@ -97,7 +111,10 @@ export default function Story() {
         </ul>
       </section>
 
-      <section aria-labelledby="timeline-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10">
+      <section
+        aria-labelledby="timeline-title"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10"
+      >
         <h2 id="timeline-title" className="font-display text-3xl">
           Timeline
         </h2>
@@ -116,19 +133,19 @@ export default function Story() {
         </ol>
       </section>
 
-      <section aria-labelledby="space-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10">
-        <h2 id="space-title" className="text-4xl sm:text-5xl">
+      <section
+        aria-labelledby="space-link"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-10"
+      >
+        <h2 id="space-link" className="text-4xl sm:text-5xl">
           The space
         </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {spaceCards.map((card) => (
-            <article key={card.title} className="md:text-left">
-              <ArchImage photo={card.photo} alt={card.alt} aspect="aspect-[4/5]" sizes="(min-width: 768px) 30vw, 90vw" />
-              <h3 className="mt-6 text-2xl">{card.title}</h3>
-              <p className="mt-2 text-ink-muted">{card.body}</p>
-            </article>
-          ))}
-        </div>
+        <p className="mt-4 max-w-xl text-lg text-ink-muted">
+          The seating corners, the plant wall and the windows, room by room.
+        </p>
+        <Button asChild variant="outline" className="mt-8">
+          <Link to="/space">See the space</Link>
+        </Button>
       </section>
     </>
   )

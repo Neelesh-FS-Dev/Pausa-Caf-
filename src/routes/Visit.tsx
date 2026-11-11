@@ -25,10 +25,14 @@ export default function Visit() {
             <address className="text-xl not-italic leading-relaxed">
               {site.address.line}
               <br />
-              {site.address.locality}, {site.address.city}, {site.address.region} {site.address.postalCode}
+              {site.address.locality}, {site.address.city}, {site.address.region}{' '}
+              {site.address.postalCode}
             </address>
             <p className="mt-4">
-              <a href={telUrl()} className="underline underline-offset-4 hover:text-ember-deep">
+              <a
+                href={telUrl()}
+                className="inline-block py-3 -my-3 underline underline-offset-4 hover:text-ember-deep"
+              >
                 {site.phone.display}
               </a>
             </p>
@@ -70,7 +74,12 @@ export default function Visit() {
             sizes="(min-width: 768px) 30vw, 90vw"
           />
           {clip && (
-            <BrandVideo video={clip} mode="loop" className="arch aspect-[4/5] w-full" sizes="(min-width: 768px) 30vw, 90vw" />
+            <BrandVideo
+              video={clip}
+              mode="loop"
+              className="arch aspect-[4/5] w-full"
+              sizes="(min-width: 768px) 30vw, 90vw"
+            />
           )}
         </RevealOnScroll>
 

@@ -15,9 +15,15 @@ export const ROUTES: RouteDef[] = [
   {
     path: '/',
     title: 'PAUSA: Café & all-day diner in Baner–Balewadi, Pune',
-    description:
-      `PAUSA, a café in Baner and Balewadi: slow coffee, matcha, wood-fired pizza and a cosy European corner in Pune. Open ${HOURS_TEXT}.`,
+    description: `PAUSA, a café in Baner and Balewadi: slow coffee, matcha, wood-fired pizza and a cosy European corner in Pune. Open ${HOURS_TEXT}.`,
     priority: 1,
+  },
+  {
+    path: '/space',
+    title: 'The space: PAUSA café, Baner Pune',
+    description:
+      'Inside PAUSA in Baner–Balewadi: the seating corners, the plant wall and the windows that bring the light in.',
+    priority: 0.6,
   },
   {
     path: '/menu',
@@ -29,20 +35,21 @@ export const ROUTES: RouteDef[] = [
   {
     path: '/gallery',
     title: 'Gallery: PAUSA, Baner–Balewadi',
-    description: 'Photographs of the space, the coffee, the plates and the team at PAUSA café in Pune.',
+    description:
+      'Photographs of the space, the coffee, the plates and the team at PAUSA café in Pune.',
     priority: 0.6,
   },
   {
     path: '/story',
     title: 'Our story: PAUSA café',
-    description: 'How PAUSA began: a slow café and all-day diner for unhurried mornings in Baner–Balewadi, Pune.',
+    description:
+      'How PAUSA began: a slow café and all-day diner for unhurried mornings in Baner–Balewadi, Pune.',
     priority: 0.6,
   },
   {
     path: '/visit',
     title: 'Visit PAUSA: address, hours and directions, Baner Pune',
-    description:
-      `Find PAUSA café in Baner–Balewadi, Pune. Hours ${HOURS_TEXT}, parking and directions.`,
+    description: `Find PAUSA café in Baner–Balewadi, Pune. Hours ${HOURS_TEXT}, parking and directions.`,
     priority: 0.9,
   },
   {

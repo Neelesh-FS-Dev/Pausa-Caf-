@@ -12,13 +12,20 @@ interface LightboxProps {
   index: number
   onIndexChange: (index: number) => void
   onClose: () => void
+  onCloseFocus?: () => void // where focus goes back to when the viewer closes
 }
 
 /**
  * Focus is trapped and returned by Radix. Arrow keys step through the set. Swipe on touch.
  * Esc closes. Smooth scroll pauses while it is open. Loaded only on first open (see Gallery).
  */
-export default function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps) {
+export default function Lightbox({
+  items,
+  index,
+  onIndexChange,
+  onClose,
+  onCloseFocus,
+}: LightboxProps) {
   const item = items[index]
   const lenis = useLenis()
   const startX = useRef<number | null>(null)
@@ -49,6 +56,10 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Light
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         className="inset-0 flex flex-col bg-ink/95 p-4 text-paper sm:p-8"
+        onCloseAutoFocus={(e) => {
+          e.preventDefault()
+          onCloseFocus?.()
+        }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') prev()
           if (e.key === 'ArrowRight') next()
@@ -79,7 +90,13 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Light
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-4">
-          <Button variant="ghost" size="icon" className="text-paper hover:bg-paper/10" onClick={prev} aria-label="Previous photo">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-paper hover:bg-paper/10"
+            onClick={prev}
+            aria-label="Previous photo"
+          >
             <ChevronLeft aria-hidden="true" />
           </Button>
           <div className="min-w-0 text-center">
@@ -88,7 +105,13 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Light
             </p>
             {item.caption && <p className="mt-1 truncate text-sm">{item.caption}</p>}
           </div>
-          <Button variant="ghost" size="icon" className="text-paper hover:bg-paper/10" onClick={next} aria-label="Next photo">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-paper hover:bg-paper/10"
+            onClick={next}
+            aria-label="Next photo"
+          >
             <ChevronRight aria-hidden="true" />
           </Button>
         </div>
