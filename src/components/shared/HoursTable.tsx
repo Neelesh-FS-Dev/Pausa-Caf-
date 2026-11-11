@@ -2,6 +2,7 @@ import { site } from '@/lib/data/site'
 import { formatClock } from '@/lib/time'
 import { useOpenNow } from '@/hooks/useOpenNow'
 import { cn } from '@/lib/utils'
+import { showOpenNow } from '@/lib/launch'
 
 const ORDER = [1, 2, 3, 4, 5, 6, 0] // Monday first, IST weekday indexes
 const NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -16,7 +17,9 @@ export function HoursTable({ compact = false }: { compact?: boolean }) {
       <p className="text-sm" aria-live="polite">
         {state === 'open' && <span className="text-olive">Open now · </span>}
         {state === 'closed' && <span className="text-ink-muted">Closed · </span>}
-        <span className="text-ink-muted">{label}</span>
+        <span className="text-ink-muted">
+          {showOpenNow(site.launchMode) ? label : 'Indicative hours, to be confirmed'}
+        </span>
       </p>
       <table className="mt-3 w-full border-collapse">
         <caption className="sr-only">Opening hours, IST</caption>

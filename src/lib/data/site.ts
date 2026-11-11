@@ -1,13 +1,21 @@
-import type { LaunchMode } from '@/types'
 import { HOURS } from '@/lib/hours'
+import { resolveLaunchMode } from '@/lib/launch'
 
 // Every value marked TODO is unconfirmed. Replace it before launch. The closing list in README.md
 // tracks them all.
 export const site = {
   name: 'PAUSA',
   tagline: 'A moment to slow down',
-  // TODO: switch to 'open' on launch day. 'pre-launch' hides prices and reservation options.
-  launchMode: 'pre-launch' as LaunchMode,
+  // TODO: switch the default to 'open' on launch day. 'pre-launch' hides prices and reservations.
+  // VITE_LAUNCH_MODE=open overrides it for one build (the open-mode e2e run uses this).
+  launchMode: resolveLaunchMode(import.meta.env.VITE_LAUNCH_MODE as string | undefined),
+  // TODO: confirm the opening hours with the owner. Until then, structured data omits them.
+  hoursConfirmed: false,
+  // Consent, mirrored in docs/permissions.md. scripts/check-launch.ts fails a launch build if they disagree.
+  consent: {
+    // TODO: barista photo. Stays out of the gallery until the team member's consent is recorded.
+    baristaPhoto: false,
+  },
   // TODO: set VITE_SITE_URL in .env.local (see .env.example)
   url: (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://TODO-your-domain.example',
   address: {

@@ -15,7 +15,8 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return
-          if (/node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(id)) return 'react'
+          if (/node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(id))
+            return 'react'
           if (/node_modules[\\/](gsap|@gsap)[\\/]/.test(id)) return 'gsap'
           if (/node_modules[\\/](motion|motion-dom|motion-utils)[\\/]/.test(id)) return 'motion'
         },
@@ -24,7 +25,7 @@ export default defineConfig({
   },
   server: { port: 5173 },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     environment: 'node',
   },
 })
