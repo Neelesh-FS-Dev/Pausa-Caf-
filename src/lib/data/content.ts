@@ -134,3 +134,7 @@ export const transportNotes = [
 
 export const accessibilityNote =
   'TODO: step-free entry, accessible toilet and seating details. Confirm before publishing.'
+
+// TODO: owner to confirm the privacy notice: what the enquiry form collects, why, and how long it is kept.
+export const privacyNotice =
+  'TODO: privacy notice. Owner to confirm what this form collects, why, and how long it is kept.'
