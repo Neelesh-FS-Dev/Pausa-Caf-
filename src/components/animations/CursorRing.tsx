@@ -22,6 +22,8 @@ export function CursorRing() {
   useEffect(() => {
     if (!enabled) return
     const move = (e: PointerEvent) => {
+      // Shown from the first movement, so it never sits at the page corner before the cursor arrives
+      ref.current?.toggleAttribute('data-active', true)
       xTo.current?.(e.clientX)
       yTo.current?.(e.clientY)
     }
@@ -34,7 +36,7 @@ export function CursorRing() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[70] size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/60 mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[70] size-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/60 opacity-0 mix-blend-difference transition-opacity duration-200 data-[active]:opacity-100"
     />
   )
 }
