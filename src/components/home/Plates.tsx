@@ -54,29 +54,39 @@ export function Plates() {
         />
       </div>
       <div className="mt-14 md:mx-6 md:overflow-hidden lg:mx-8">
-      <div
-        ref={trackRef}
-        className="flex flex-col gap-12 px-4 sm:px-6 md:w-max md:flex-row md:gap-6 md:px-10 md:pb-6 lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]"
-      >
-        {plates.map((plate) => (
-          <article key={plate.id} className="w-full md:w-[340px] md:shrink-0">
-            <div className="rounded-card bg-surface p-3">
-              {plate.id === 'pizza' && pizzaClip ? (
-                <BrandVideo
-                  video={pizzaClip}
-                  mode="hover"
-                  className="arch aspect-[4/5] w-full"
-                  sizes="(min-width: 768px) 340px, 78vw"
-                />
-              ) : (
-                <ArchImage photo={plate.photo} alt={plate.alt} aspect="aspect-[4/5]" sizes="(min-width: 768px) 340px, 78vw" />
-              )}
-            </div>
-            <h3 className="mt-5 text-2xl">{plate.name}</h3>
-            <p className="mt-1 text-sm text-ink-muted">{plate.description}</p>
-          </article>
-        ))}
-      </div>
+        <div
+          ref={trackRef}
+          className="flex flex-col gap-12 px-4 sm:px-6 md:w-max md:flex-row md:gap-6 md:px-10 md:pb-6 lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]"
+        >
+          {plates.map((plate) => (
+            <article key={plate.id} className="w-full md:w-[340px] md:shrink-0">
+              <div>
+                {plate.id === 'pizza' && pizzaClip ? (
+                  <BrandVideo
+                    video={pizzaClip}
+                    mode="hover"
+                    className="arch aspect-[4/5] w-full"
+                    sizes="(min-width: 768px) 340px, 78vw"
+                  />
+                ) : (
+                  <ArchImage
+                    photo={plate.photo}
+                    alt={plate.alt}
+                    aspect="aspect-[4/5]"
+                    sizes="(min-width: 768px) 340px, 78vw"
+                  />
+                )}
+                {import.meta.env.DEV && plate.id === 'dumplings' && (
+                  <p className="mt-2 text-xs text-ink-muted">
+                    TODO: dedicated dumplings photo. This reuses the comfort-plate still.
+                  </p>
+                )}
+              </div>
+              <h3 className="mt-5 text-2xl">{plate.name}</h3>
+              <p className="mt-1 text-sm text-ink-muted">{plate.description}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

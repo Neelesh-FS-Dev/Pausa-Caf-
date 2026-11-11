@@ -4,14 +4,17 @@ import { BrandVideo } from '@/components/shared/BrandVideo'
 import { NewsletterForm } from '@/components/shared/NewsletterForm'
 import { RevealOnScroll } from '@/components/animations/RevealOnScroll'
 import { Button } from '@/components/ui/button'
-import { events } from '@/lib/data/events'
+import { events as allEvents } from '@/lib/data/events'
+import { formatEventDate, upcomingEvents } from '@/lib/events'
 import { siteVideos } from '@/lib/data/videos'
 import { site } from '@/lib/data/site'
+import { showBookingLinks } from '@/lib/launch'
 import { Script } from '@/components/shared/Script'
 
 export default function Events() {
+  const events = upcomingEvents(allEvents, new Date())
   const teasers = siteVideos.filter((v) => v.placement === 'events')
-  const preLaunch = site.launchMode === 'pre-launch'
+  const preLaunch = !showBookingLinks(site.launchMode)
 
   return (
     <>
@@ -30,7 +33,8 @@ export default function Events() {
                   Quiet for now, but not for long
                 </h2>
                 <p className="mx-auto mt-5 max-w-md text-lg text-ink-muted">
-                  Coffee workshops, pizza nights and small gatherings are being planned. Be the first to know.
+                  Coffee workshops, pizza nights and small gatherings are being planned. Be the
+                  first to know.
                 </p>
                 <div className="mx-auto mt-8 max-w-md">
                   <NewsletterForm variant="notify" className="text-center" />
@@ -63,16 +67,23 @@ export default function Events() {
         ) : (
           <ul className="mx-auto mt-14 max-w-3xl text-left">
             {events.map((event) => (
-              <li key={event.id} className="grid gap-4 py-8 md:grid-cols-[1fr_auto] md:items-center">
+              <li
+                key={event.id}
+                className="grid gap-4 py-8 md:grid-cols-[1fr_auto] md:items-center"
+              >
                 <div>
                   <p className="text-sm text-ink-muted">
-                    {event.date} · {event.time} IST
+                    {formatEventDate(event.date)} · {event.time} IST
                   </p>
                   <h2 className="mt-2 text-3xl">{event.title}</h2>
                   <p className="mt-2 text-ink-muted">{event.description}</p>
                 </div>
                 {preLaunch || !event.bookingUrl ? (
-                  <Button asChild variant="outline" className="justify-self-start md:justify-self-end">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="justify-self-start md:justify-self-end"
+                  >
                     <Link to="/contact">Notify me</Link>
                   </Button>
                 ) : (

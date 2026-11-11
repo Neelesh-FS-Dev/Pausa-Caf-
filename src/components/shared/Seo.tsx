@@ -31,7 +31,13 @@ export function Seo({ path, title, description, jsonLd, preloadImage }: SeoProps
       <meta property="og:image" content={image} />
       <meta name="twitter:card" content="summary_large_image" />
       {preloadImage && (
-        <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchPriority="high" />
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage}
+          type={preloadImage.endsWith('.avif') ? 'image/avif' : 'image/webp'}
+          fetchPriority="high"
+        />
       )}
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Helmet>

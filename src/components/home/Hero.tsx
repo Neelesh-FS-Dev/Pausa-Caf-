@@ -11,6 +11,8 @@ import { site } from '@/lib/data/site'
 import { videoById } from '@/lib/data/videos'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { formatClock } from '@/lib/time'
+import { NewsletterForm } from '@/components/shared/NewsletterForm'
+import { showNotifySignup } from '@/lib/launch'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { STAGGER } from '@/lib/motion'
 
@@ -39,9 +41,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-28 sm:px-6 md:grid-cols-[1.25fr_0.75fr] md:gap-10 lg:gap-16 lg:px-10 lg:pt-36">
         <div className="md:text-left">
           <h1 id="hero-title" className="mt-6 text-[clamp(3rem,6vw,6rem)]">
-            <SplitReveal
-              lines={['A moment to', 'slow down']}
-            />
+            <SplitReveal lines={['A moment to', 'slow down']} />
           </h1>
           <div data-hero-fade className="mt-5">
             <Script className="text-2xl sm:text-3xl">Your cozy European corner.</Script>
@@ -50,9 +50,19 @@ export function Hero() {
             Slow coffee, matcha, wood-fired pizza and unhurried plates, from morning to late.
           </p>
           <p data-hero-fade className="mt-6 text-ink-muted">
-            Daily {formatClock(site.hours.opens)} – {formatClock(site.hours.closes)} · Baner–Balewadi
+            Daily {formatClock(site.hours.opens)} – {formatClock(site.hours.closes)} ·
+            Baner–Balewadi
           </p>
-          <div data-hero-fade className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+          {showNotifySignup(site.launchMode) && (
+            <div data-hero-fade className="mt-8 max-w-md md:text-left">
+              <p className="font-display text-2xl text-ember-deep">Almost ready</p>
+              <NewsletterForm variant="notify" className="mt-3" />
+            </div>
+          )}
+          <div
+            data-hero-fade
+            className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start"
+          >
             <MagneticButton>
               <Button asChild size="lg">
                 <Link to="/menu">View the menu</Link>
