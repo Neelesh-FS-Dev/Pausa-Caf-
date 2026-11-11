@@ -28,6 +28,8 @@ Branch `design/de-slop-motion`, at commit `44993d5`. Measured before any change 
   "Indicative hours, to be confirmed".
 - **Photos without JavaScript**: restored in the earlier pass (`ArchImage`).
 - **Scroll on back and forward**: restored to the previous position (in memory, per history entry).
+- **Scroll on reload**: restored from sessionStorage once the page is tall enough (e2e tested).
+- **White surfaces**: removed around the hero frame, map placeholder, contact panel and footer.
 - **Dialog focus**: the lightbox and the mobile menu return focus to the control that opened them.
 - **Touch targets**: every link and button measures at least 44 by 44px on phone widths. Footer links,
   the header logo, inline text links, gallery filters and the skip link were enlarged. A test enforces it.
@@ -92,8 +94,6 @@ Branch `design/de-slop-motion`, at commit `44993d5`. Measured before any change 
 
 ### Known gaps
 
-- Scroll position is not kept across a full page reload. Browser restore is turned off so it cannot fight
-  the app's own restore, and the app keeps positions in memory only.
 - The page transition is enter-only (the earlier decision). The brief asks for enter and exit. An exit
   would keep the old page mounted during navigation, which the lazy routes make fragile.
 - Menu data has 19 items, not the 12 the brief mentions. Every item is still a placeholder.
