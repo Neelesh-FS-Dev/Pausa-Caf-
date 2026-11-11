@@ -190,7 +190,7 @@ Owner steps, in order:
 - `npm test`: 81 unit tests. The launch gates in both modes; reservation, phone and IST date rules; structured
   data with placeholders dropped; route metadata lengths; menu grouping; gallery consent; upcoming events; and
   the video size budgets, read from the encoded files.
-- `npm run test:e2e` and `npm run test:e2e:open`: the same 154-test suite in each mode. Pre-launch and open
+- `npm run test:e2e` and `npm run test:e2e:open`: the same 156-test suite in each mode. Pre-launch and open
   checks are tagged `@pre-launch` and `@open`. Shared tests run in both.
 - Responsive matrix: every route at 320, 360 portrait and landscape, 390, 768, 1024, 1280 and 1440px, with a
   no-horizontal-scroll check. Screenshots land in `tests/screenshots/<mode>/<width>/`.
@@ -205,22 +205,24 @@ Owner steps, in order:
 | Unit tests                                       | 81 pass (13 files)                                  |
 | Build                                            | pass; 8 routes prerendered; no localhost references |
 | Contrast                                         | 14 pairs pass (`docs/contrast.md`)                  |
-| E2E, pre-launch                                  | 154 pass                                            |
-| E2E, open                                        | 154 pass                                            |
+| E2E, pre-launch                                  | 156 pass                                            |
+| E2E, open                                        | 156 pass                                            |
 | Touch targets                                    | 0 undersized controls on 8 routes at 390px          |
-| Lighthouse, desktop-emulated run, mobile profile | see below                                           |
+| Lighthouse, mobile profile, simulated throttling | see below                                           |
 
 Lighthouse (mobile profile, simulated throttling, production preview):
 
-| Route      | Performance | Accessibility | Best practices | SEO |
-| ---------- | ----------- | ------------- | -------------- | --- |
-| `/`        | 77          | 100           | 100            | 100 |
-| `/menu`    | 72          | 100           | 100            | 100 |
-| `/gallery` | 72          | 100           | 100            | 100 |
+| Route      | Performance | Accessibility | Best practices | SEO | FCP  | LCP  | CLS |
+| ---------- | ----------- | ------------- | -------------- | --- | ---- | ---- | --- |
+| `/`        | 75          | 100           | 100            | 100 | 3.6s | 4.7s | 0   |
+| `/menu`    | 73          | 100           | 100            | 100 | 3.6s | 5.2s | 0   |
+| `/gallery` | 76          | 100           | 100            | 100 | 3.6s | 4.5s | 0   |
 
-Home LCP is 4.4s against the 2.5s target, and the LCP element is the hero poster. CLS is 0, and blocking time is
-10ms. Performance is below the budget. The likely cause is the slow simulated network. The next steps are the
-font payload and the JavaScript that loads before the page is interactive. Lab results will differ from field data.
+Performance is below the mobile target (LCP 2.5s). Unthrottled, the home page is at FCP 0.1s and LCP 0.5s, so the gap
+is in the slow-device model. Things tried and ruled out: the hero poster is no longer hidden by the hero fade,
+the first page is no longer hidden on hydration, the paper grain overlay is not the cause (disabling it leaves FCP
+at 3.3s), and the poster preload now matches the AVIF. The remaining suspects are script evaluation (about 0.5s
+on the main thread) and style and layout work. Field data on a mid-range phone is the real test.
 
 ## Closing TODO list (for PAUSA)
 

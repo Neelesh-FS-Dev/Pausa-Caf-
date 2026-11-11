@@ -38,6 +38,9 @@ Branch `design/de-slop-motion`, at commit `44993d5`. Measured before any change 
 - **Visual**: the white frame around plate photos and around the signature drink cards is removed.
   Glassmorphism was not used in these sections; the only blur removed earlier was the modal overlay.
 - **Build output**: prerendered HTML no longer carries `127.0.0.1` preload links (earlier pass).
+- **Page exit**: the current page fades out (150ms) while the next route loads, then the new page rises in (300ms).
+  The route loader veil appears only after 200ms, so a quick navigation shows the fade. Covered by an e2e test.
+- **Menu photos**: decorative alt text, since the dish name sits right above each photo (Lighthouse flagged the repeat).
 - **Hero preload**: the head preloads the AVIF poster the page actually shows (it preloaded WebP before, so the
   poster downloaded twice). Mobile LCP moved from 4.7s to 4.4s in Lighthouse.
 
@@ -90,12 +93,12 @@ Branch `design/de-slop-motion`, at commit `44993d5`. Measured before any change 
 - `npm run test:e2e` (pre-launch): 146 passed, 0 failed.
 - `npm run test:e2e:open` (open): 146 passed, 0 failed.
 - Touch targets: measured with a script at 390px across 8 routes, 0 undersized controls.
-- Lighthouse: see the README (not run in this update unless recorded there).
+- Lighthouse (mobile, simulated): accessibility, best practices and SEO are 100 on /, /menu and /gallery. Performance
+  is 73 to 76, and LCP is 4.5 to 5.2s against the 2.5s target. Unthrottled, the home page is at LCP 0.5s. See the
+  README for what was ruled out.
 
 ### Known gaps
 
-- The page transition is enter-only (the earlier decision). The brief asks for enter and exit. An exit
-  would keep the old page mounted during navigation, which the lazy routes make fragile.
 - Menu data has 19 items, not the 12 the brief mentions. Every item is still a placeholder.
 - The brief's Story page copy, the visit landmarks and transport notes, the footer contact details and the
   opening hours are still `TODO` text, and show on the public site until the owner supplies them.
