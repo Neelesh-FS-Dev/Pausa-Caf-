@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { getPhoto } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +25,6 @@ export function ArchImage({
   frameClassName,
 }: ArchImageProps) {
   const resolved = getPhoto(photo)
-  const [loaded, setLoaded] = useState(false)
 
   if (!resolved) {
     if (import.meta.env.DEV) console.warn(`[ArchImage] missing photo: ${photo}`)
@@ -62,14 +60,7 @@ export function ArchImage({
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             fetchPriority={priority ? 'high' : 'auto'}
-            ref={(el) => {
-              if (el?.complete && el.naturalWidth > 0) setLoaded(true)
-            }}
-            onLoad={() => setLoaded(true)}
-            className={cn(
-              'absolute inset-0 size-full object-cover transition-opacity duration-700',
-              loaded ? 'opacity-100' : 'opacity-0',
-            )}
+            className="img-in absolute inset-0 size-full object-cover"
           />
         </picture>
       </div>
