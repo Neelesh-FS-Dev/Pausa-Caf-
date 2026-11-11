@@ -21,7 +21,7 @@ export function VisitCTA() {
           <Button asChild>
             <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
               <Navigation aria-hidden="true" />
-              Get Directions
+              Get directions
             </a>
           </Button>
           <Button asChild variant="outline">

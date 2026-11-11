@@ -55,11 +55,11 @@ export function Hero() {
           <div data-hero-fade className="mt-10 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <MagneticButton>
               <Button asChild size="lg">
-                <Link to="/menu">View the Menu</Link>
+                <Link to="/menu">View the menu</Link>
               </Button>
             </MagneticButton>
             <Button asChild variant="outline" size="lg">
-              <Link to="/visit">Plan Your Visit</Link>
+              <Link to="/visit">Plan your visit</Link>
             </Button>
           </div>
         </div>

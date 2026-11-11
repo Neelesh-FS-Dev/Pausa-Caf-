@@ -3,11 +3,14 @@ import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { testimonials } from '@/lib/data/content'
 import { Button } from '@/components/ui/button'
 
+// Placeholder quotes (TODO) never reach the page. The section appears once real reviews replace them.
+const reviews = testimonials.filter((t) => !t.quote.startsWith('TODO'))
+
 /** Quiet, manual carousel. No autoplay, so nothing moves without being asked. */
 export function TestimonialCarousel() {
   const [index, setIndex] = useState(0)
-  const count = testimonials.length
-  const current = testimonials[index]
+  const count = reviews.length
+  const current = reviews[index]
   if (!current) return null
 
   const go = (next: number) => setIndex((next + count) % count)
@@ -42,7 +45,7 @@ export function TestimonialCarousel() {
           <ChevronLeft aria-hidden="true" />
         </Button>
         <div className="flex gap-2">
-          {testimonials.map((t, i) => (
+          {reviews.map((t, i) => (
             <button
               key={t.id}
               type="button"
