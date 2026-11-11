@@ -9,7 +9,7 @@ export function MapEmbed({ title = 'Map of PAUSA, Baner–Balewadi' }: { title?:
 
   if (!loaded) {
     return (
-      <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 rounded-[2rem] bg-surface p-6 text-center">
+      <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 rounded-card bg-surface p-6 text-center">
         <MapPin aria-hidden="true" className="size-7 text-olive" />
         <p className="max-w-xs text-sm text-ink-muted">
           The map loads from Google only when you ask for it.
@@ -34,7 +34,7 @@ export function MapEmbed({ title = 'Map of PAUSA, Baner–Balewadi' }: { title?:
       src={site.mapsEmbed}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
-      className="aspect-[4/3] w-full rounded-[2rem]"
+      className="aspect-[4/3] w-full rounded-card"
     />
   )
 }

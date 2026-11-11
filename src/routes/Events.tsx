@@ -51,7 +51,7 @@ export default function Events() {
                       <BrandVideo
                         video={clip}
                         mode="click"
-                        className="aspect-[9/16] w-full rounded-[1.5rem]"
+                        className="aspect-[9/16] w-full rounded-card"
                         sizes="(min-width: 640px) 280px, 45vw"
                       />
                     </div>

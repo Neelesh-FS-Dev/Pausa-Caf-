@@ -23,7 +23,7 @@ export default function Menu() {
         </div>
 
         {siteVideos.filter((v) => v.placement === 'menu').map((clip) => (
-          <BrandVideo key={clip.id} video={clip} mode="click" className="mt-14 aspect-video w-full rounded-[1.5rem]" />
+          <BrandVideo key={clip.id} video={clip} mode="click" className="mt-14 aspect-video w-full rounded-card" />
         ))}
 
         <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-10">

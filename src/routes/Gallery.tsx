@@ -60,7 +60,7 @@ export default function Gallery() {
             </h2>
             <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
               {clips.map((clip) => (
-                <BrandVideo key={clip.id} video={clip} mode="click" className="aspect-[9/16] w-full rounded-[1.5rem]" />
+                <BrandVideo key={clip.id} video={clip} mode="click" className="aspect-[9/16] w-full rounded-card" />
               ))}
             </div>
           </section>

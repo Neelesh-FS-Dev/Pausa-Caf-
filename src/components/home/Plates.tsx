@@ -60,7 +60,7 @@ export function Plates() {
       >
         {plates.map((plate) => (
           <article key={plate.id} className="w-full md:w-[340px] md:shrink-0">
-            <div className="rounded-[2rem] bg-surface p-3">
+            <div className="rounded-card bg-surface p-3">
               {plate.id === 'pizza' && pizzaClip ? (
                 <BrandVideo
                   video={pizzaClip}

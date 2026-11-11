@@ -44,7 +44,7 @@ export default function Contact() {
           </RevealOnScroll>
 
           <RevealOnScroll>
-            <div className="rounded-[2rem] bg-surface p-6 sm:p-10">
+            <div className="rounded-card bg-surface p-6 sm:p-10">
               <ContactForm />
             </div>
           </RevealOnScroll>

@@ -46,7 +46,7 @@ export function ContactForm() {
 
   if (status === 'done') {
     return (
-      <div role="status" className="rounded-[2rem] bg-surface p-8">
+      <div role="status" className="rounded-card bg-surface p-8">
         <p className="font-display text-3xl">Thank you. We&rsquo;ll be in touch soon.</p>
         <p className="mt-3 text-ink-muted">For anything urgent, WhatsApp us directly.</p>
         <Button variant="link" className="mt-4 px-0" onClick={() => setStatus('idle')}>
@@ -120,7 +120,7 @@ export function ContactForm() {
           </p>
         )}
         {status === 'unconfigured' && (
-          <p role="status" className="rounded-2xl bg-rose/40 p-4 text-sm">
+          <p role="status" className="rounded-card bg-rose/40 p-4 text-sm">
             The enquiry form is not connected yet. Please reach us directly:{' '}
             <a className="underline underline-offset-4" href={whatsappUrl()}>
               WhatsApp

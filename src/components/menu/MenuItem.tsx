@@ -19,7 +19,7 @@ export function MenuItem({ item }: { item: MenuItemType }) {
             alt={item.name}
             aspect="aspect-[4/5]"
             sizes="(min-width: 1024px) 30vw, 45vw"
-            className="transition-transform duration-700 ease-out group-hover:-translate-y-1"
+            className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
           />
         ) : (
           <div className="arch flex aspect-[4/5] items-center justify-center bg-sage/30">

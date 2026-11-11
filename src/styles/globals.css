@@ -57,7 +57,12 @@
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
 
-  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Motion tokens: enters decelerate, exits accelerate. src/lib/motion.ts mirrors the enter curve. */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* One radius for cards, frames and textareas. Pills (buttons, fields) and the arch are the other shapes. */
+  --radius-card: 1.5rem;
 }
 
 @layer base {
@@ -91,6 +96,21 @@
     font-weight: 400;
     line-height: 1.05;
     text-wrap: balance;
+  }
+
+  /* Tighten tracking on large display headings only */
+  h1 {
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    letter-spacing: -0.01em;
+  }
+
+  /* Colour-only hover on links: no transform, no layout */
+  a {
+    transition-property: color, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-enter);
   }
 
   :focus-visible {
@@ -156,7 +176,7 @@
   color: var(--paper);
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  transition: top 0.2s var(--ease-soft);
+  transition: top 0.2s var(--ease-enter);
 }
 
 .skip-link:focus {

@@ -29,14 +29,14 @@ export function InstagramGrid() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${post.alt}. Opens on Instagram`}
-              className="group block overflow-hidden rounded-2xl"
+              className="group block overflow-hidden rounded-card"
             >
               <ArchImage
                 photo={post.photo}
                 alt=""
                 arch={false}
                 aspect="aspect-square"
-                className="transition-transform duration-700 group-hover:scale-[1.03]"
+                className="transition-opacity duration-200 group-hover:opacity-90 group-focus-visible:opacity-90"
                 sizes="(min-width: 768px) 30vw, 45vw"
               />
             </a>

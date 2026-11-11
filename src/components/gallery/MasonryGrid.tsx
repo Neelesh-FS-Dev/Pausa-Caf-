@@ -11,14 +11,14 @@ export function MasonryGrid({ items, onOpen }: { items: GalleryItem[]; onOpen: (
             type="button"
             onClick={() => onOpen(i)}
             aria-label={`Open photo: ${item.alt}`}
-            className="group block w-full overflow-hidden rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink"
+            className="group block w-full overflow-hidden rounded-card focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink"
           >
             <ArchImage
               photo={item.photo}
               alt=""
               arch={false}
               aspect={i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/5]'}
-              className="transition-transform duration-700 group-hover:scale-[1.02]"
+              className="transition-opacity duration-200 group-hover:opacity-90 group-focus-visible:opacity-90"
               sizes="(min-width: 1024px) 30vw, 45vw"
             />
           </button>
