@@ -132,6 +132,22 @@ test.describe('navigation and state', () => {
   })
 })
 
+test('a reload keeps the scroll position', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop scroll position check')
+  await page.goto('/menu')
+  await expect(page.locator('main h1').first()).toBeVisible()
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
+    .toBeGreaterThan(2000)
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }))
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(1000)
+  await page.reload()
+  await expect(page.locator('main h1').first()).toBeVisible()
+  await expect
+    .poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 5000 })
+    .toBeGreaterThan(1000)
+})
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
