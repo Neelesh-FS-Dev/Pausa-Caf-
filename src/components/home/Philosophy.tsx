@@ -4,6 +4,7 @@ import { Script } from '@/components/shared/Script'
 import { philosophyNote } from '@/lib/data/content'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { RISE_PX, STAGGER } from '@/lib/motion'
 
 export function Philosophy() {
   const scope = useRef<HTMLElement>(null)
@@ -14,11 +15,11 @@ export function Philosophy() {
       if (reduced) return
       // immediateRender: false keeps the lines visible until the trigger fires, so they can't stay hidden
       gsap.from('[data-phil-line]', {
-        y: 30,
+        y: RISE_PX,
         opacity: 0,
-        duration: 1,
+        duration: 0.8,
         ease: 'power3.out',
-        stagger: 0.15,
+        stagger: STAGGER,
         immediateRender: false,
         scrollTrigger: { trigger: scope.current, start: 'top 75%', once: true },
       })

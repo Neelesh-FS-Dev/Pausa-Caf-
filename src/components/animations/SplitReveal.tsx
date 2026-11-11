@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { STAGGER } from '@/lib/motion'
 
 /** Each line rises from a mask, one after another. Lines are visible without JS or under reduced motion. */
 export function SplitReveal({ lines, className }: { lines: ReactNode[]; className?: string }) {
@@ -14,7 +15,7 @@ export function SplitReveal({ lines, className }: { lines: ReactNode[]; classNam
         yPercent: 110,
         duration: 0.8,
         ease: 'power3.out',
-        stagger: 0.12,
+        stagger: STAGGER,
       })
     },
     { scope: ref, dependencies: [reduced] },

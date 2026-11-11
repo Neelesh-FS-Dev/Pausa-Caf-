@@ -7,6 +7,7 @@ import { useLenis } from '@/components/animations/lenisContext'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { NAV_LINKS } from '@/lib/nav'
 import { prefetchRoute } from '@/lib/routeModules'
+import { EASE_ENTER, STAGGER } from '@/lib/motion'
 
 /** Full-screen cream overlay with staggered serif links. Smooth scroll pauses while open. */
 export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -44,7 +45,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
                 key={item.to}
                 initial={reduced ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduced ? 0 : 0.06 * i, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+                transition={{ delay: reduced ? 0 : STAGGER * i, duration: 0.5, ease: EASE_ENTER }}
               >
                 <Link
                   to={item.to}

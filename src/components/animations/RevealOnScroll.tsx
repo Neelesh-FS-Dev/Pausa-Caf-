@@ -1,8 +1,12 @@
 import { useRef, type ReactNode } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { RISE_PX, STAGGER } from '@/lib/motion'
 
-/** Direct children fade up 40px, staggered by 0.1s, once, when the block nears the viewport. */
+/**
+ * Direct children fade and rise once, staggered by about 70ms, when the block nears the viewport.
+ * Children stay visible until the trigger fires, so a failed script never leaves them hidden.
+ */
 export function RevealOnScroll({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
@@ -13,11 +17,11 @@ export function RevealOnScroll({ children, className }: { children: ReactNode; c
       if (reduced || !node) return
       // immediateRender: false keeps children visible until the trigger fires, so they can't stay hidden
       gsap.from(node.children, {
-        y: 40,
+        y: RISE_PX,
         opacity: 0,
-        duration: 1,
+        duration: 0.8,
         ease: 'power3.out',
-        stagger: 0.1,
+        stagger: STAGGER,
         immediateRender: false,
         scrollTrigger: { trigger: node, start: 'top 85%', once: true },
       })

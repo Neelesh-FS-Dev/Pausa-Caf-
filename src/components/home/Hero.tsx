@@ -12,6 +12,7 @@ import { videoById } from '@/lib/data/videos'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { formatClock } from '@/lib/time'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { STAGGER } from '@/lib/motion'
 
 export function Hero() {
   const scope = useRef<HTMLElement>(null)
@@ -26,7 +27,7 @@ export function Hero() {
         opacity: 0,
         duration: 0.8,
         ease: 'power3.out',
-        stagger: 0.1,
+        stagger: STAGGER,
         delay: 0.2,
       })
     },
