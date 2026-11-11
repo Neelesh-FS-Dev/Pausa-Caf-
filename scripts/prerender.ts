@@ -63,7 +63,10 @@ async function prerenderRoutes() {
       await page.goto(`http://127.0.0.1:${PORT}${route.path}`, { waitUntil: 'networkidle0' })
       await page.waitForSelector('main h1')
       await page.evaluate(() => document.fonts.ready)
-      const html = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML))
+      // Vite's preload links carry the preview server's origin. Make them relative, or every
+      // visitor's browser requests 127.0.0.1 and logs a console error.
+      const captured = await page.evaluate(() => document.documentElement.outerHTML)
+      const html = '<!doctype html>\n' + captured.replaceAll(`http://127.0.0.1:${PORT}`, '')
       const out =
         route.path === '/'
           ? path.join(DIST, 'index.html')
