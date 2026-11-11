@@ -23,8 +23,20 @@ export function Logo({ variant = 'full', animate = false, className }: LogoProps
         <g>
           <path pathLength={1} d="M20 110V52a40 40 0 0 1 80 0v58" />
           <path pathLength={1} d="M60 120V62" />
-          <path pathLength={1} d="M60 96c-14-4-18-14-14-24 12 2 16 10 14 24z" fill="currentColor" stroke="none" opacity="0.9" />
-          <path pathLength={1} d="M60 84c12-4 18-12 15-22-11 2-16 10-15 22z" fill="currentColor" stroke="none" opacity="0.6" />
+          <path
+            pathLength={1}
+            d="M60 96c-14-4-18-14-14-24 12 2 16 10 14 24z"
+            fill="currentColor"
+            stroke="none"
+            opacity="0.9"
+          />
+          <path
+            pathLength={1}
+            d="M60 84c12-4 18-12 15-22-11 2-16 10-15 22z"
+            fill="currentColor"
+            stroke="none"
+            opacity="0.6"
+          />
           <path pathLength={1} d="M10 130h100" />
         </g>
       )}

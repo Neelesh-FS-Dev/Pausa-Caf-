@@ -7,7 +7,13 @@ import { RISE_PX, STAGGER } from '@/lib/motion'
  * Direct children fade and rise once, staggered by about 70ms, when the block nears the viewport.
  * Children stay visible until the trigger fires, so a failed script never leaves them hidden.
  */
-export function RevealOnScroll({ children, className }: { children: ReactNode; className?: string }) {
+export function RevealOnScroll({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 

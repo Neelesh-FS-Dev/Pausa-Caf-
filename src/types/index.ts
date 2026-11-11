@@ -3,13 +3,7 @@ export type LaunchMode = 'pre-launch' | 'open'
 export type DietaryTag = 'veg' | 'vegan' | 'gluten-free' | 'jain'
 
 export type MenuCategoryId =
-  | 'coffee'
-  | 'matcha-teas'
-  | 'signature-sips'
-  | 'pastries'
-  | 'pizza'
-  | 'plates'
-  | 'desserts'
+  'coffee' | 'matcha-teas' | 'signature-sips' | 'pastries' | 'pizza' | 'plates' | 'desserts'
 
 export interface MenuCategory {
   id: MenuCategoryId

@@ -30,7 +30,11 @@ export function ArchImage({
     if (import.meta.env.DEV) console.warn(`[ArchImage] missing photo: ${photo}`)
     return (
       <figure className={cn('m-0', className)}>
-        <div className={cn('bg-rose', arch && 'arch', aspect, frameClassName)} role="img" aria-label={alt} />
+        <div
+          className={cn('bg-rose', arch && 'arch', aspect, frameClassName)}
+          role="img"
+          aria-label={alt}
+        />
         {caption && <figcaption className="mt-3 text-sm text-ink-muted">{caption}</figcaption>}
       </figure>
     )
@@ -64,9 +68,7 @@ export function ArchImage({
           />
         </picture>
       </div>
-      {caption && (
-        <figcaption className="mt-3 text-sm text-ink-muted">{caption}</figcaption>
-      )}
+      {caption && <figcaption className="mt-3 text-sm text-ink-muted">{caption}</figcaption>}
     </figure>
   )
 }

@@ -35,21 +35,90 @@ type Job = {
 
 const JOBS: Job[] = [
   // Hero: 720px (source width, no upscale), 15s, no audio, under 2.5 MB.
-  { id: 'hero-cosy-corner', source: '2026-10-30_16-19-16_UTC.mp4', videoKbps: 1000, keepAudio: false, posterAt: 1, maxMp4Bytes: 2.5 * MB },
+  {
+    id: 'hero-cosy-corner',
+    source: '2026-10-30_16-19-16_UTC.mp4',
+    videoKbps: 1000,
+    keepAudio: false,
+    posterAt: 1,
+    maxMp4Bytes: 2.5 * MB,
+  },
   // Section clips: 6 to 12s, under 1.2 MB. Trimmed to 12s where the source is longer.
-  { id: 'story-space-build', source: '2026-09-19_17-33-45_UTC.mp4', start: 0, duration: 12, videoKbps: 600, keepAudio: false, posterAt: 3, maxMp4Bytes: 1.2 * MB },
-  { id: 'plates-pizza-dough', source: '2026-10-27_13-22-01_UTC.mp4', start: 0, duration: 12, videoKbps: 600, keepAudio: false, posterAt: 5, maxMp4Bytes: 1.2 * MB },
-  { id: 'gallery-espresso-pour', source: '2026-10-12_13-30-20_UTC.mp4', videoKbps: 700, keepAudio: false, posterAt: 3, maxMp4Bytes: 1.2 * MB },
-  { id: 'gallery-tiramisu-plate', source: '2026-10-13_13-15-16_UTC.mp4', videoKbps: 700, keepAudio: false, posterAt: 1, maxMp4Bytes: 1.2 * MB },
-  { id: 'gallery-space-covered', source: '2026-10-04_05-34-15_UTC.mp4', videoKbps: 700, keepAudio: false, posterAt: 1, maxMp4Bytes: 1.2 * MB },
-  { id: 'events-coming-soon', source: '2026-10-10_12-56-14_UTC.mp4', videoKbps: 700, keepAudio: false, posterAt: 3, maxMp4Bytes: 1.2 * MB },
-  { id: 'events-ready', source: '2026-08-11_18-13-55_UTC.mp4', videoKbps: 700, keepAudio: false, posterAt: 3, maxMp4Bytes: 1.2 * MB },
+  {
+    id: 'story-space-build',
+    source: '2026-09-19_17-33-45_UTC.mp4',
+    start: 0,
+    duration: 12,
+    videoKbps: 600,
+    keepAudio: false,
+    posterAt: 3,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'plates-pizza-dough',
+    source: '2026-10-27_13-22-01_UTC.mp4',
+    start: 0,
+    duration: 12,
+    videoKbps: 600,
+    keepAudio: false,
+    posterAt: 5,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'gallery-espresso-pour',
+    source: '2026-10-12_13-30-20_UTC.mp4',
+    videoKbps: 700,
+    keepAudio: false,
+    posterAt: 3,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'gallery-tiramisu-plate',
+    source: '2026-10-13_13-15-16_UTC.mp4',
+    videoKbps: 700,
+    keepAudio: false,
+    posterAt: 1,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'gallery-space-covered',
+    source: '2026-10-04_05-34-15_UTC.mp4',
+    videoKbps: 700,
+    keepAudio: false,
+    posterAt: 1,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'events-coming-soon',
+    source: '2026-10-10_12-56-14_UTC.mp4',
+    videoKbps: 700,
+    keepAudio: false,
+    posterAt: 3,
+    maxMp4Bytes: 1.2 * MB,
+  },
+  {
+    id: 'events-ready',
+    source: '2026-08-11_18-13-55_UTC.mp4',
+    videoKbps: 700,
+    keepAudio: false,
+    posterAt: 3,
+    maxMp4Bytes: 1.2 * MB,
+  },
   // Film: 720px, under 8 MB, keeps its audio track. Lazy and click-to-play only.
-  { id: 'menu-welcome-film', source: '2026-10-29_12-49-18_UTC.mp4', videoKbps: 900, keepAudio: true, posterAt: 18, maxMp4Bytes: 8 * MB },
+  {
+    id: 'menu-welcome-film',
+    source: '2026-10-29_12-49-18_UTC.mp4',
+    videoKbps: 900,
+    keepAudio: true,
+    posterAt: 18,
+    maxMp4Bytes: 8 * MB,
+  },
 ]
 
 const ffmpeg = (args: string[]) =>
-  execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' })
+  execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], {
+    stdio: 'inherit',
+  })
 
 const size = (file: string) => statSync(file).size
 
@@ -68,18 +137,53 @@ async function encode(job: Job): Promise<{ mp4: number; webm: number; poster: nu
 
   const mp4 = path.join(OUT_DIR, `${job.id}.mp4`)
   ffmpeg([
-    ...trim, '-i', src, '-vf', vf,
-    '-c:v', 'libx264', '-profile:v', 'baseline', '-level', '3.1', '-preset', 'slow',
-    '-pix_fmt', 'yuv420p', '-b:v', `${kbps}k`, '-maxrate', `${Math.round(kbps * 1.25)}k`, '-bufsize', `${kbps * 2}k`,
-    ...audioH264, '-movflags', '+faststart', mp4,
+    ...trim,
+    '-i',
+    src,
+    '-vf',
+    vf,
+    '-c:v',
+    'libx264',
+    '-profile:v',
+    'baseline',
+    '-level',
+    '3.1',
+    '-preset',
+    'slow',
+    '-pix_fmt',
+    'yuv420p',
+    '-b:v',
+    `${kbps}k`,
+    '-maxrate',
+    `${Math.round(kbps * 1.25)}k`,
+    '-bufsize',
+    `${kbps * 2}k`,
+    ...audioH264,
+    '-movflags',
+    '+faststart',
+    mp4,
   ])
 
   const webm = path.join(OUT_DIR, `${job.id}.webm`)
   ffmpeg([
-    ...trim, '-i', src, '-vf', vf,
+    ...trim,
+    '-i',
+    src,
+    '-vf',
+    vf,
     // VP9 is more efficient than H.264 at the same bitrate, so it targets 60% of the MP4 bitrate.
-    '-c:v', 'libvpx-vp9', '-b:v', `${Math.round(kbps * 0.6)}k`, '-deadline', 'good', '-cpu-used', '4', '-row-mt', '1',
-    ...audioVp9, webm,
+    '-c:v',
+    'libvpx-vp9',
+    '-b:v',
+    `${Math.round(kbps * 0.6)}k`,
+    '-deadline',
+    'good',
+    '-cpu-used',
+    '4',
+    '-row-mt',
+    '1',
+    ...audioVp9,
+    webm,
   ])
 
   // Poster: one frame, AVIF and WebP. The source is 720px wide, so the poster is 720px too (no upscale).
@@ -99,7 +203,8 @@ async function main() {
   // The job list and the metadata must describe the same videos.
   const metaIds = new Set(siteVideos.map((v) => v.id))
   for (const job of JOBS) {
-    if (!metaIds.has(job.id)) throw new Error(`Job ${job.id} has no entry in src/lib/data/videos.ts`)
+    if (!metaIds.has(job.id))
+      throw new Error(`Job ${job.id} has no entry in src/lib/data/videos.ts`)
   }
   for (const v of siteVideos) {
     if (!JOBS.some((j) => j.id === v.id)) throw new Error(`Video ${v.id} has no encode job`)
@@ -125,7 +230,9 @@ async function main() {
   if (hero) {
     const heroBytes =
       size(path.join(OUT_DIR, `${hero.id}.webm`)) + size(path.join(POSTER_DIR, `${hero.id}.webp`))
-    console.log(`\nHome first-load video (worst case, webm + poster): ${(heroBytes / MB).toFixed(2)} MB (limit 4 MB)`)
+    console.log(
+      `\nHome first-load video (worst case, webm + poster): ${(heroBytes / MB).toFixed(2)} MB (limit 4 MB)`,
+    )
     if (heroBytes > 4 * MB) failures++
   }
 

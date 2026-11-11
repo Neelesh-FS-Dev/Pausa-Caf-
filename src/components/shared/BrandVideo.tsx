@@ -141,90 +141,101 @@ export function BrandVideo({
   }
 
   const showVideo = allowed
-  const showLoopControl = allowed && (resolvedMode === 'loop' || (resolvedMode === 'hover' && loaded))
+  const showLoopControl =
+    allowed && (resolvedMode === 'loop' || (resolvedMode === 'hover' && loaded))
   const isFilm = resolvedMode === 'click'
 
   return (
     <>
-    <figure
-      ref={figureRef}
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
-      onPointerUp={onPointerUp}
-      className={cn('group relative m-0 overflow-hidden bg-rose', className)}
-    >
-      {/* Poster: the first visible frame, and the only thing shown when video is off */}
-      <picture className="absolute inset-0 block size-full">
-        <source type="image/avif" srcSet={posterAvifPath(video.poster)} sizes={sizes} />
-        <img
-          src={video.poster}
-          alt=""
-          width={video.width}
-          height={video.height}
-          sizes={sizes}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={priority ? 'high' : 'auto'}
-          className="absolute inset-0 size-full object-cover"
-        />
-      </picture>
+      <figure
+        ref={figureRef}
+        onPointerEnter={onPointerEnter}
+        onPointerLeave={onPointerLeave}
+        onPointerUp={onPointerUp}
+        className={cn('group relative m-0 overflow-hidden bg-rose', className)}
+      >
+        {/* Poster: the first visible frame, and the only thing shown when video is off */}
+        <picture className="absolute inset-0 block size-full">
+          <source type="image/avif" srcSet={posterAvifPath(video.poster)} sizes={sizes} />
+          <img
+            src={video.poster}
+            alt=""
+            width={video.width}
+            height={video.height}
+            sizes={sizes}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+            className="absolute inset-0 size-full object-cover"
+          />
+        </picture>
 
-      {showVideo && (
-        <video
-          ref={videoRef}
-          aria-label={video.title}
-          poster={video.poster}
-          muted={video.muted}
-          loop={video.loop}
-          playsInline
-          preload="none"
-          autoPlay={resolvedMode === 'loop'}
-          controls={isFilm && playing}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          className="absolute inset-0 size-full object-cover"
-        >
-          {loaded && sources.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
-          {captions && (
-            <track kind="captions" src={captions} srcLang="en" label="English" default />
-          )}
-        </video>
-      )}
+        {showVideo && (
+          <video
+            ref={videoRef}
+            aria-label={video.title}
+            poster={video.poster}
+            muted={video.muted}
+            loop={video.loop}
+            playsInline
+            preload="none"
+            autoPlay={resolvedMode === 'loop'}
+            controls={isFilm && playing}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            className="absolute inset-0 size-full object-cover"
+          >
+            {loaded && sources.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
+            {captions && (
+              <track kind="captions" src={captions} srcLang="en" label="English" default />
+            )}
+          </video>
+        )}
 
-      {showLoopControl && (
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={playing ? 'Pause background video' : 'Play background video'}
-          className="absolute bottom-3 right-3 z-10 inline-flex h-11 items-center gap-2 rounded-full bg-paper/90 px-4 text-sm text-ink opacity-0 transition-opacity duration-300 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink group-hover:opacity-100 group-focus-within:opacity-100"
-        >
-          {playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
-          <span>{playing ? 'Pause' : 'Play'}</span>
-        </button>
-      )}
+        {showLoopControl && (
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={playing ? 'Pause background video' : 'Play background video'}
+            className="absolute bottom-3 right-3 z-10 inline-flex h-11 items-center gap-2 rounded-full bg-paper/90 px-4 text-sm text-ink opacity-0 transition-opacity duration-300 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            {playing ? (
+              <Pause aria-hidden="true" className="size-4" />
+            ) : (
+              <Play aria-hidden="true" className="size-4" />
+            )}
+            <span>{playing ? 'Pause' : 'Play'}</span>
+          </button>
+        )}
 
-      {isFilm && allowed && !playing && (
-        <button
-          type="button"
-          onClick={startPlayback}
-          aria-label={video.muted ? `Play clip: ${video.title}` : `Play film with sound: ${video.title}`}
-          className="absolute left-1/2 top-1/2 z-10 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-paper/90 text-ink transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        >
-          <Play aria-hidden="true" className="size-6 translate-x-0.5" />
-        </button>
-      )}
+        {isFilm && allowed && !playing && (
+          <button
+            type="button"
+            onClick={startPlayback}
+            aria-label={
+              video.muted ? `Play clip: ${video.title}` : `Play film with sound: ${video.title}`
+            }
+            className="absolute left-1/2 top-1/2 z-10 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-paper/90 text-ink transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            <Play aria-hidden="true" className="size-6 translate-x-0.5" />
+          </button>
+        )}
 
-      {isFilm && !allowed && (
-        <p className="absolute inset-x-0 bottom-0 bg-paper/85 p-3 text-sm text-ink">
-          Film paused for your motion or data settings. The description below covers it.
+        {isFilm && !allowed && (
+          <p className="absolute inset-x-0 bottom-0 bg-paper/85 p-3 text-sm text-ink">
+            Film paused for your motion or data settings. The description below covers it.
+          </p>
+        )}
+
+        {/* Text alternative. Decorative loops keep it for screen readers only. */}
+        {!isFilm && <span className="sr-only">{video.description}</span>}
+      </figure>
+      {/* A film's transcript is visible, outside the aspect box so the frame keeps its shape */}
+      {isFilm && (
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+          {video.description}
         </p>
       )}
-
-      {/* Text alternative. Decorative loops keep it for screen readers only. */}
-      {!isFilm && <span className="sr-only">{video.description}</span>}
-    </figure>
-    {/* A film's transcript is visible, outside the aspect box so the frame keeps its shape */}
-    {isFilm && <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">{video.description}</p>}
     </>
   )
 }

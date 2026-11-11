@@ -48,10 +48,7 @@ export function formatClock(hhmm: string): string {
   return m === 0 ? `${h12} ${suffix}` : `${h12}:${String(m).padStart(2, '0')} ${suffix}`
 }
 
-export function statusLabel(
-  minutes: number,
-  hours: { opens: string; closes: string },
-): string {
+export function statusLabel(minutes: number, hours: { opens: string; closes: string }): string {
   const o = parseTime(hours.opens)
   const c = parseTime(hours.closes)
   if (isOpenAt(minutes, hours.opens, hours.closes)) return `Open until ${formatClock(hours.closes)}`

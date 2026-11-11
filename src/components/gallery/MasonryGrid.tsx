@@ -2,7 +2,13 @@ import { ArchImage } from '@/components/shared/ArchImage'
 import type { GalleryItem } from '@/types'
 
 /** CSS columns for the masonry layout. Each tile is a button that opens the lightbox. */
-export function MasonryGrid({ items, onOpen }: { items: GalleryItem[]; onOpen: (index: number) => void }) {
+export function MasonryGrid({
+  items,
+  onOpen,
+}: {
+  items: GalleryItem[]
+  onOpen: (index: number) => void
+}) {
   return (
     <ul className="columns-2 gap-3 sm:gap-5 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-5">
       {items.map((item, i) => (

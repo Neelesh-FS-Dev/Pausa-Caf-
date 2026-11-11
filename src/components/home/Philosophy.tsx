@@ -60,7 +60,10 @@ export function Philosophy() {
           sizes="(min-width: 1024px) 45vw, 90vw"
         />
       </div>
-      <div data-phil-text className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
+      <div
+        data-phil-text
+        className="flex flex-col items-center justify-center text-center md:items-start md:text-left"
+      >
         <h2 id="philosophy-title" data-phil-line className="mt-6 text-4xl sm:text-5xl lg:text-5xl">
           {philosophyNote}
         </h2>

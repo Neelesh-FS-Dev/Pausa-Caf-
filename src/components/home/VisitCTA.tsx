@@ -7,7 +7,10 @@ import { site } from '@/lib/data/site'
 
 export function VisitCTA() {
   return (
-    <section aria-labelledby="visit-cta-title" className="mx-auto grid max-w-6xl gap-10 px-4 py-24 sm:px-6 md:grid-cols-2 lg:px-10">
+    <section
+      aria-labelledby="visit-cta-title"
+      className="mx-auto grid max-w-6xl gap-10 px-4 py-24 sm:px-6 md:grid-cols-2 lg:px-10"
+    >
       <div className="md:text-left">
         <h2 id="visit-cta-title" className="mt-4 text-4xl">
           Find us in Baner–Balewadi

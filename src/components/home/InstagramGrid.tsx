@@ -7,7 +7,10 @@ import { instagramPosts } from '@/lib/data/content'
 /** A static, curated set of posts. Links to the profile. No live API. */
 export function InstagramGrid() {
   return (
-    <section aria-labelledby="instagram-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+    <section
+      aria-labelledby="instagram-title"
+      className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10"
+    >
       <div className="flex flex-wrap items-end justify-center gap-6 text-center md:justify-between md:text-left">
         <div>
           <h2 id="instagram-title" className="mt-3 text-4xl sm:text-5xl">

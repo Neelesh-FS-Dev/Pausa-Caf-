@@ -49,7 +49,9 @@ async function prerenderRoutes() {
   try {
     browser = await puppeteer.launch({ headless: true })
   } catch (err) {
-    console.warn(`[prerender] Chrome could not start, so pages are not prerendered: ${String(err).split('\n')[0]}`)
+    console.warn(
+      `[prerender] Chrome could not start, so pages are not prerendered: ${String(err).split('\n')[0]}`,
+    )
     server.httpServer.close()
     return
   }

@@ -20,7 +20,8 @@ export default function Contact() {
           <RevealOnScroll className="md:text-left">
             <SectionHeading as="h1" title="Say hello" script="we read every note" />
             <p className="mx-auto mt-6 max-w-md text-lg text-ink-muted md:mx-0">
-              For enquiries, large groups and events. Tell us what you have in mind and we will get back to you.
+              For enquiries, large groups and events. Tell us what you have in mind and we will get
+              back to you.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -76,7 +77,12 @@ export default function Contact() {
             sizes="(min-width: 768px) 22vw, 45vw"
           />
           {clip && (
-            <BrandVideo video={clip} mode="loop" className="arch aspect-[3/4] w-full" sizes="(min-width: 768px) 18vw, 45vw" />
+            <BrandVideo
+              video={clip}
+              mode="loop"
+              className="arch aspect-[3/4] w-full"
+              sizes="(min-width: 768px) 18vw, 45vw"
+            />
           )}
         </RevealOnScroll>
       </div>

@@ -37,12 +37,15 @@ export function NewsletterForm({ variant = 'newsletter', className }: Newsletter
     }
   }
 
-  const label = variant === 'notify' ? 'Notify me when we open' : 'Letters from the table, once a month.'
+  const label =
+    variant === 'notify' ? 'Notify me when we open' : 'Letters from the table, once a month.'
 
   if (status === 'done') {
     return (
       <p role="status" className={className}>
-        {variant === 'notify' ? "Thank you. We'll write when the doors open." : 'Thank you. See you at the table.'}
+        {variant === 'notify'
+          ? "Thank you. We'll write when the doors open."
+          : 'Thank you. See you at the table.'}
       </p>
     )
   }
@@ -66,7 +69,9 @@ export function NewsletterForm({ variant = 'newsletter', className }: Newsletter
       </div>
       <p id={errorId} aria-live="polite" className="mt-2 min-h-5 text-sm text-maroon">
         {errors.email?.message ??
-          (status === 'error' ? 'We could not save that just now. Please try again, or WhatsApp us.' : '')}
+          (status === 'error'
+            ? 'We could not save that just now. Please try again, or WhatsApp us.'
+            : '')}
       </p>
     </form>
   )

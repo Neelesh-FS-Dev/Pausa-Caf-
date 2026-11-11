@@ -20,7 +20,10 @@ const frames = [
 
 export function GalleryStrip() {
   return (
-    <section aria-labelledby="gallery-strip-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10">
+    <section
+      aria-labelledby="gallery-strip-title"
+      className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-10"
+    >
       <div className="flex flex-wrap items-end justify-center gap-6 text-center md:justify-between md:text-left">
         <h2 id="gallery-strip-title" className="text-4xl sm:text-5xl">
           Inside the corners

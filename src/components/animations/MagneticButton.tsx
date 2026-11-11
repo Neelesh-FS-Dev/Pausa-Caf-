@@ -4,7 +4,13 @@ import { useFinePointer } from '@/hooks/useFinePointer'
 import { cn } from '@/lib/utils'
 
 /** Pulls a primary CTA gently toward the cursor. Fine pointers only. */
-export function MagneticButton({ children, className }: { children: ReactNode; className?: string }) {
+export function MagneticButton({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
   const ref = useRef<HTMLSpanElement>(null)
   const xTo = useRef<((v: number) => void) | null>(null)
   const yTo = useRef<((v: number) => void) | null>(null)
