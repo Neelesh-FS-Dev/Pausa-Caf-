@@ -17,7 +17,7 @@ export function MenuItem({ item }: { item: MenuItemType }) {
           {item.photo ? (
             <ArchImage
               photo={item.photo}
-              alt={item.name}
+              alt=""
               aspect="aspect-[4/5]"
               sizes="(min-width: 1024px) 30vw, 45vw"
               className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
