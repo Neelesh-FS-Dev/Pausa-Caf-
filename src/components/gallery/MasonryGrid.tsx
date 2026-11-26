@@ -23,7 +23,6 @@ export function MasonryGrid({
               photo={item.photo}
               alt=""
               arch={false}
-              aspect={i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-[4/5]'}
               className="transition-opacity duration-200 group-hover:opacity-90 group-focus-visible:opacity-90"
               sizes="(min-width: 1024px) 30vw, 45vw"
             />

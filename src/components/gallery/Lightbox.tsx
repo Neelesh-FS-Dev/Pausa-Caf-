@@ -81,7 +81,6 @@ export default function Lightbox({
               photo={item.photo}
               alt={item.alt}
               arch={false}
-              aspect="h-full w-full"
               className="size-full"
               sizes="90vw"
               priority

@@ -1,0 +1,236 @@
+/* Home banner: the lazy-susan carousel with PAUSA copy. Hero.tsx sets geometry in px from --u
+   (one design unit); this file holds the look. */
+
+.hero {
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --sw: 1440;
+  --sh: 900;
+  --bg: #9c8fd0;
+  --ink: #34284a;
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    'Archivo',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-waves,
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-waves {
+  z-index: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.16)' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-size: calc(120 * var(--u)) calc(28 * var(--u));
+}
+
+.hero-vignette {
+  z-index: 7;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 45%,
+    transparent 55%,
+    rgba(20, 10, 40, 0.22) 100%
+  );
+}
+
+.hero-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--sw) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.hero-stage > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* The art and the title wait for the images and the font fit, then fade in together. */
+.hero-art {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero.is-ready .hero-art {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    transition: none;
+  }
+}
+
+.hero-ring,
+.hero-ring-shadow,
+.hero-coupe,
+.hero-coupe-shadow,
+.hero-prop {
+  pointer-events: none;
+}
+
+.hero-ring {
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.hero-ring-shadow {
+  border-radius: 50%;
+}
+
+.hero-coupe-shadow {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(25, 12, 45, 0.3) 0%,
+    rgba(25, 12, 45, 0.14) 48%,
+    transparent 70%
+  );
+}
+
+.hero-coupe {
+  max-width: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  user-select: none;
+}
+
+.hero-prop {
+  z-index: 6;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(25, 12, 45, 0.22));
+}
+
+.hero-title {
+  z-index: 3;
+  margin: 0;
+  font-family: 'Dela Gothic One', sans-serif;
+  font-weight: 400;
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+}
+
+.hero-eyebrow {
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  font-size: max(9px, calc(15 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  flex: none;
+  width: calc(64 * var(--u));
+  height: calc(1.5 * var(--u));
+  background: currentColor;
+}
+
+.hero-eyebrow::after {
+  margin-left: calc(-6 * var(--u));
+}
+
+.hero-flavour {
+  z-index: 6;
+  margin: 0;
+  font-size: max(11px, calc(18 * var(--u)));
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero-buy {
+  z-index: 6;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(50 * var(--u));
+  min-width: calc(156 * var(--u));
+  padding: 0 calc(26 * var(--u));
+  border: calc(2 * var(--u)) solid var(--ink);
+  border-radius: calc(8 * var(--u));
+  background: transparent;
+  color: var(--ink);
+  font-size: max(9px, calc(14 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-buy:hover,
+.hero-buy:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.hero-notify {
+  z-index: 6;
+}
+
+.hero-notify-title {
+  margin: 0 0 calc(8 * var(--u));
+  font-size: max(14px, calc(22 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Portrait: one centred column, so the copy is smaller and centred. */
+.hero[data-portrait] .hero-eyebrow {
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  font-size: calc(12 * var(--u));
+}
+
+.hero[data-portrait] .hero-eyebrow::before,
+.hero[data-portrait] .hero-eyebrow::after {
+  width: calc(40 * var(--u));
+}
+
+.hero[data-portrait] .hero-flavour {
+  font-size: calc(17 * var(--u));
+  text-align: center;
+}
+
+.hero[data-portrait] .hero-buy {
+  width: calc(170 * var(--u));
+  height: calc(46 * var(--u));
+  min-width: 0;
+  padding: 0;
+  font-size: calc(12 * var(--u));
+}

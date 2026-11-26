@@ -94,7 +94,7 @@ export default function Gallery() {
                   key={clip.id}
                   video={clip}
                   mode="click"
-                  className="aspect-[9/16] w-full rounded-card"
+                  className="w-full rounded-card"
                 />
               ))}
             </div>

@@ -10,6 +10,7 @@ import { siteVideos } from '@/lib/data/videos'
 import { site } from '@/lib/data/site'
 import { showBookingLinks } from '@/lib/launch'
 import { Script } from '@/components/shared/Script'
+import { PlannedFormats } from '@/components/events/PlannedFormats'
 
 export default function Events() {
   const events = upcomingEvents(allEvents, new Date())
@@ -42,6 +43,20 @@ export default function Events() {
               </RevealOnScroll>
             </section>
 
+            <section aria-labelledby="planned-title" className="mt-20">
+              <RevealOnScroll>
+                <h2 id="planned-title" className="font-display text-3xl">
+                  Planned formats
+                </h2>
+                <p className="mx-auto mt-3 max-w-md text-ink-muted">
+                  Dates, prices and bookings will be announced here and on Instagram.
+                </p>
+              </RevealOnScroll>
+              <div className="mt-10 text-left">
+                <PlannedFormats />
+              </div>
+            </section>
+
             {teasers.length > 0 && (
               <section aria-labelledby="teasers-title" className="mt-20">
                 <RevealOnScroll>
@@ -55,7 +70,7 @@ export default function Events() {
                       <BrandVideo
                         video={clip}
                         mode="click"
-                        className="aspect-[9/16] w-full rounded-card"
+                        className="w-full rounded-card"
                         sizes="(min-width: 640px) 280px, 45vw"
                       />
                     </div>

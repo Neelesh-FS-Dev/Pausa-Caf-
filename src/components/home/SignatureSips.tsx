@@ -14,12 +14,7 @@ export function SignatureSips() {
       <div className="mt-14 grid gap-10 md:grid-cols-3">
         {signatureSips.map((sip) => (
           <article key={sip.id} className="flex h-full flex-col">
-            <ArchImage
-              photo={sip.photo}
-              alt={sip.alt}
-              aspect="aspect-[4/5]"
-              sizes="(min-width: 768px) 30vw, 90vw"
-            />
+            <ArchImage photo={sip.photo} alt={sip.alt} sizes="(min-width: 768px) 30vw, 90vw" />
             <div className="flex flex-1 flex-col px-2 pb-3 pt-6">
               <h3 className="text-2xl">{sip.name}</h3>
               <p className="mt-2 text-sm text-ink-muted">{sip.description}</p>

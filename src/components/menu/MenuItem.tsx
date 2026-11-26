@@ -7,7 +7,7 @@ import { showPrices } from '@/lib/launch'
 import type { MenuItem as MenuItemType } from '@/types'
 import { DietaryBadge } from './DietaryBadge'
 
-/** Image-led menu card: arch photo, dish name as the title, then price, description and tags. */
+/** Image-led menu card: photo, dish name as the title, then price, description and tags. */
 export function MenuItem({ item }: { item: MenuItemType }) {
   const showPrice = showPrices(site.launchMode)
   return (
@@ -18,12 +18,11 @@ export function MenuItem({ item }: { item: MenuItemType }) {
             <ArchImage
               photo={item.photo}
               alt=""
-              aspect="aspect-[4/5]"
               sizes="(min-width: 1024px) 30vw, 45vw"
               className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
             />
           ) : (
-            <div className="arch flex aspect-[4/5] items-center justify-center bg-sage/30">
+            <div className="flex aspect-[3/4] items-center justify-center bg-sage/30">
               <OliveSprig className="h-28 w-auto opacity-70" />
             </div>
           )}

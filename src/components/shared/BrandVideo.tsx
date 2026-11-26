@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import type { SiteVideo } from '@/lib/data/videos'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/utils'
@@ -24,6 +24,8 @@ export interface BrandVideoProps {
   className?: string
   priority?: boolean // hero poster: eager, fetchpriority high
   sizes?: string
+  /** Fill the parent box (a fixed frame), instead of taking the clip's own proportions */
+  fill?: boolean
 }
 
 // Only one loop or hover clip plays at a time. Starting one pauses the previous.
@@ -40,6 +42,7 @@ export function BrandVideo({
   className,
   priority = false,
   sizes = '(min-width: 1024px) 40vw, 90vw',
+  fill = false,
 }: BrandVideoProps) {
   const resolvedMode: BrandVideoMode = mode ?? (video.muted ? 'loop' : 'click')
   const reduced = useReducedMotion()
@@ -54,6 +57,9 @@ export function BrandVideo({
   const userPaused = useRef(false)
   const [loaded, setLoaded] = useState(false)
   const [playing, setPlaying] = useState(false)
+  // Hover clips play silently; the Sound button turns the sound on (a click, so browsers allow it)
+  const soundRef = useRef(false)
+  const [soundOn, setSoundOn] = useState(false)
 
   const markLoaded = useCallback(() => {
     loadedRef.current = true
@@ -65,12 +71,23 @@ export function BrandVideo({
     if (!el) return
     try {
       claimPlayback(el)
+      el.muted = !soundRef.current
       const result = el.play()
       if (result) result.catch(() => setPlaying(false))
     } catch {
       setPlaying(false)
     }
   }, [])
+
+  const toggleSound = useCallback(() => {
+    const next = !soundRef.current
+    soundRef.current = next
+    setSoundOn(next)
+    const el = videoRef.current
+    if (!el) return
+    el.muted = !next
+    if (next) play()
+  }, [play])
 
   // The source is attached on first need. load() then play() runs once the <source> nodes exist.
   useEffect(() => {
@@ -141,8 +158,7 @@ export function BrandVideo({
   }
 
   const showVideo = allowed
-  const showLoopControl =
-    allowed && (resolvedMode === 'loop' || (resolvedMode === 'hover' && loaded))
+  const showLoopControl = allowed && resolvedMode === 'loop'
   const isFilm = resolvedMode === 'click'
 
   return (
@@ -152,7 +168,22 @@ export function BrandVideo({
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onPointerUp={onPointerUp}
-        className={cn('group relative m-0 overflow-hidden bg-rose', className)}
+        className={cn(
+          'group relative m-0 overflow-hidden bg-rose',
+          // Rounded corners, unless the caller gives the frame an arch
+          !className?.includes('arch') && 'rounded-card',
+          className,
+        )}
+        // The clip's own proportions (720 × 1280 for every brand video), so nothing is cropped
+        style={
+          fill
+            ? undefined
+            : {
+                aspectRatio: `${video.width} / ${video.height}`,
+                // Never taller than 92% of the screen, so a portrait clip fits a short laptop screen
+                width: `min(100%, calc(92svh * ${video.width} / ${video.height}))`,
+              }
+        }
       >
         {/* Poster: the first visible frame, and the only thing shown when video is off */}
         <picture className="absolute inset-0 block size-full">
@@ -175,7 +206,7 @@ export function BrandVideo({
             ref={videoRef}
             aria-label={video.title}
             poster={video.poster}
-            muted={video.muted}
+            muted={resolvedMode === 'hover' ? !soundOn : video.muted}
             loop={video.loop}
             playsInline
             preload="none"
@@ -192,6 +223,25 @@ export function BrandVideo({
           </video>
         )}
 
+        {resolvedMode === 'hover' && loaded && (
+          <button
+            type="button"
+            onClick={toggleSound}
+            onPointerUp={(e) => e.stopPropagation()}
+            aria-pressed={soundOn}
+            aria-label={
+              soundOn ? `Turn sound off: ${video.title}` : `Turn sound on: ${video.title}`
+            }
+            className="absolute bottom-3 right-3 z-10 inline-flex h-11 items-center gap-2 rounded-full bg-paper/90 px-4 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {soundOn ? (
+              <Volume2 aria-hidden="true" className="size-4" />
+            ) : (
+              <VolumeX aria-hidden="true" className="size-4" />
+            )}
+            <span>{soundOn ? 'Sound on' : 'Sound off'}</span>
+          </button>
+        )}
         {showLoopControl && (
           <button
             type="button"

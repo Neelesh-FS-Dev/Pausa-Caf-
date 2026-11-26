@@ -7,6 +7,7 @@ import { RevealOnScroll } from '@/components/animations/RevealOnScroll'
 import { ContactForm } from '@/components/contact/ContactForm'
 import { Button } from '@/components/ui/button'
 import { site, telUrl, whatsappUrl } from '@/lib/data/site'
+import { confirmed } from '@/lib/placeholder'
 import { videoById } from '@/lib/data/videos'
 import { MessageCircle, Phone } from 'lucide-react'
 
@@ -31,12 +32,14 @@ export default function Contact() {
                   WhatsApp us
                 </a>
               </Button>
-              <Button asChild variant="outline">
-                <a href={telUrl()}>
-                  <Phone aria-hidden="true" />
-                  Call {site.phone.display}
-                </a>
-              </Button>
+              {confirmed(site.phone.display) && (
+                <Button asChild variant="outline">
+                  <a href={telUrl()}>
+                    <Phone aria-hidden="true" />
+                    Call {site.phone.display}
+                  </a>
+                </Button>
+              )}
             </div>
 
             <div className="mx-auto mt-12 max-w-sm md:mx-0">
@@ -55,32 +58,28 @@ export default function Contact() {
           <ArchImage
             photo="visit/exterior.jpg"
             alt="The PAUSA entrance: a green awning over the sign, a white gate and a pink façade with lit lanterns"
-            aspect="aspect-[3/4]"
             sizes="(min-width: 768px) 22vw, 45vw"
           />
           <ArchImage
             photo="gallery/space-niches.jpg"
             alt="Arched wall niches in a pink-plastered room, lit from below, with a black vase and a lamp in the foreground"
-            aspect="aspect-[3/4]"
             sizes="(min-width: 768px) 22vw, 45vw"
           />
           <ArchImage
             photo="gallery/space-console.jpg"
             alt="A pink console table beneath an arched white-framed mirror, with green glass candlesticks and plants beside it"
-            aspect="aspect-[3/4]"
             sizes="(min-width: 768px) 22vw, 45vw"
           />
           <ArchImage
             photo="gallery/dessert.jpg"
             alt="A pastry dessert with cream and a pale garnish on a wooden board, beside a croissant"
-            aspect="aspect-[3/4]"
             sizes="(min-width: 768px) 22vw, 45vw"
           />
           {clip && (
             <BrandVideo
               video={clip}
               mode="loop"
-              className="arch aspect-[3/4] w-full"
+              className="w-full"
               sizes="(min-width: 768px) 18vw, 45vw"
             />
           )}

@@ -53,10 +53,12 @@ export function Philosophy() {
       className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-10"
     >
       <div data-phil-photo className="lg:self-start">
+        {/* philosophy.jpg is a four-up collage with its own text; this is the clean bottom-right photo */}
         <ArchImage
-          photo="gallery/coffee-pour.jpg"
-          alt="Dark cold coffee pouring from a steel jug into a clear glass over ice"
-          aspect="aspect-[4/5]"
+          photo="philosophy.jpg"
+          frame
+          alt="A lamp and a stack of books beside a bowl of dumplings, with a hand lifting one on a fork"
+          frameClassName="[&_img]:origin-bottom-right [&_img]:scale-[2]"
           sizes="(min-width: 1024px) 45vw, 90vw"
         />
       </div>

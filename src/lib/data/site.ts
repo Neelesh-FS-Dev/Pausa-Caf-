@@ -19,27 +19,28 @@ export const site = {
   // TODO: set VITE_SITE_URL in .env.local (see .env.example)
   url: (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://TODO-your-domain.example',
   address: {
-    line: 'TODO: street address, Baner–Balewadi', // TODO
+    line: 'Samrudhi 6, Ram Indu Park Rd, near Balewadi High Street', // from the Google Business listing; owner to confirm
     locality: 'Baner–Balewadi',
     city: 'Pune',
     region: 'Maharashtra',
-    postalCode: 'TODO: PIN code', // TODO
+    postalCode: '411045', // from the Google Business listing
     country: 'IN',
   },
   // TODO: geo coordinates. JSON-LD omits geo until these are numbers.
   geo: { lat: null as number | null, lng: null as number | null },
   // Daily, IST. Confirm the hours before launch. Defined in src/lib/hours.ts.
   hours: HOURS,
-  priceRange: 'TODO: ₹ price range', // TODO
-  phone: { display: 'TODO: +91 00000 00000', tel: 'TODO' }, // TODO
+  priceRange: '₹400–600', // per person, from the Google Business listing
+  phone: { display: '097303 18798', tel: '+919730318798' }, // from the Google Business listing; owner to confirm
   email: 'TODO: hello@example.com', // TODO
   whatsapp: {
     number: 'TODO', // digits only, country code included
     message: 'Hi PAUSA, I would like to know more.',
   },
+  // From the brief's business information (the official Instagram profile)
   instagram: {
-    handle: 'TODO', // TODO: confirm the handle
-    url: 'https://www.instagram.com/TODO/',
+    handle: 'pausapune',
+    url: 'https://www.instagram.com/pausapune/',
   },
   // TODO: confirm the place name the map should show
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=PAUSA%20cafe%20Baner%20Pune',

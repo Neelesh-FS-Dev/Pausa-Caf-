@@ -159,7 +159,34 @@ export const siteVideos: SiteVideo[] = [
     placement: 'events',
     // TODO: review pacing. About 5.1 cuts per second, so this is a fast teaser. Do not use it as a hero.
   },
+  {
+    id: 'pausa-sign',
+    title: 'The PAUSA sign on the pink façade',
+    description: 'The lit PAUSA sign above the plants, on the pink façade at night.',
+    sources: src('pausa-sign'),
+    poster: poster('pausa-sign'),
+    durationSec: 12,
+    width: 720,
+    height: 1280,
+    muted: true,
+    loop: true,
+    placement: 'gallery',
+  },
+  {
+    id: 'glass-logo',
+    title: 'A glass with the PAUSA logo',
+    description: 'A clear glass with the PAUSA logo on it, against a dark background.',
+    sources: src('glass-logo'),
+    poster: poster('glass-logo'),
+    durationSec: 12,
+    width: 720,
+    height: 1280,
+    muted: true,
+    loop: true,
+    placement: 'gallery',
+  },
 ];
+
 
 export const videoById = (id: string): SiteVideo | undefined =>
   siteVideos.find((v) => v.id === id);

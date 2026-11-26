@@ -3,8 +3,8 @@ import { useNavigation, useOutlet } from 'react-router'
 import { prefetchAllRoutes } from '@/lib/routeModules'
 import { LenisProvider } from '@/components/animations/LenisProvider'
 import { PageTransition } from '@/components/animations/PageTransition'
-import { PaperGrain } from '@/components/animations/PaperGrain'
 import { CursorRing } from '@/components/animations/CursorRing'
+import { Backdrop } from './Backdrop'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
 import { RouteAnnouncer } from './RouteAnnouncer'
@@ -23,19 +23,21 @@ export default function RootLayout() {
 
   return (
     <LenisProvider>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <ScrollToTop />
-      <RouteAnnouncer />
-      <Navbar />
-      <main id="main" tabIndex={-1} className="min-h-[70svh] outline-none">
-        <PageTransition>{outlet}</PageTransition>
-      </main>
-      <Footer />
-      <PaperGrain />
-      <CursorRing />
-      {navigation.state === 'loading' && <RouteLoader overlay />}
+      <div className="site">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <ScrollToTop />
+        <RouteAnnouncer />
+        <Backdrop />
+        <Navbar />
+        <main id="main" tabIndex={-1} className="min-h-[70svh] outline-none">
+          <PageTransition>{outlet}</PageTransition>
+        </main>
+        <Footer />
+        <CursorRing />
+        {navigation.state === 'loading' && <RouteLoader overlay />}
+      </div>
     </LenisProvider>
   )
 }

@@ -34,12 +34,11 @@ export function GalleryStrip() {
       </div>
       <div className="mt-12 grid gap-8 md:grid-cols-3">
         {frames.map((frame) => (
-          <Parallax key={frame.photo} className="arch aspect-[4/5]" strength={8}>
+          <Parallax key={frame.photo} strength={8}>
             <ArchImage
               photo={frame.photo}
               alt={frame.alt}
               arch={false}
-              aspect="h-full w-full"
               className="size-full"
               sizes="(min-width: 768px) 30vw, 90vw"
             />

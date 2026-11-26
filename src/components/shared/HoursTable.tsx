@@ -12,6 +12,11 @@ export function HoursTable({ compact = false }: { compact?: boolean }) {
   const { state, label, weekday } = useOpenNow()
   const hours = `${formatClock(site.hours.opens)} – ${formatClock(site.hours.closes)}`
 
+  // The brief: do not publish unverified hours. The table appears once the owner confirms them.
+  if (!site.hoursConfirmed) {
+    return <p className="text-sm text-ink-muted">Opening hours to be confirmed.</p>
+  }
+
   return (
     <div className={cn('text-sm', compact && 'text-sm')}>
       <p className="text-sm" aria-live="polite">

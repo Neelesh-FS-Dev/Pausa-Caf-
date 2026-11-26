@@ -60,26 +60,24 @@ export function Plates() {
         >
           {plates.map((plate) => (
             <article key={plate.id} className="w-full md:w-[340px] md:shrink-0">
-              <div>
+              {/* One frame for every plate, so the row reads as one size */}
+              <div className="relative aspect-[4/5] max-h-[92svh] w-full overflow-hidden rounded-card">
                 {plate.id === 'pizza' && pizzaClip ? (
                   <BrandVideo
                     video={pizzaClip}
                     mode="hover"
-                    className="arch aspect-[4/5] w-full"
+                    fill
+                    className="h-full w-full"
                     sizes="(min-width: 768px) 340px, 78vw"
                   />
                 ) : (
                   <ArchImage
                     photo={plate.photo}
                     alt={plate.alt}
-                    aspect="aspect-[4/5]"
+                    aspect="h-full w-full"
+                    className="h-full w-full"
                     sizes="(min-width: 768px) 340px, 78vw"
                   />
-                )}
-                {import.meta.env.DEV && plate.id === 'dumplings' && (
-                  <p className="mt-2 text-xs text-ink-muted">
-                    TODO: dedicated dumplings photo. This reuses the comfort-plate still.
-                  </p>
                 )}
               </div>
               <h3 className="mt-5 text-2xl">{plate.name}</h3>

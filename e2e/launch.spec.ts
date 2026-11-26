@@ -50,14 +50,16 @@ test.describe('open @open', () => {
     await expect(page.getByText('Prices are indicative until the menu is confirmed.')).toBeVisible()
   })
 
-  test('the footer shows the open or closed status from the IST clock', async ({ page }) => {
+  test('the footer shows the hours status: "to be confirmed" until the owner confirms them', async ({
+    page,
+  }) => {
     // The app keeps the clock off for automated browsers (so prerendered HTML never bakes in a status).
     // This visitor is a person, so clear the flag before the app loads.
     await page.addInitScript(() =>
       Object.defineProperty(navigator, 'webdriver', { get: () => false }),
     )
     await page.goto('/')
-    await expect(page.locator('footer').getByText(/Open now|Closed now/)).toBeVisible()
+    await expect(page.locator('footer').getByText('Hours to be confirmed')).toBeVisible()
   })
 
   test('the hero has no notify signup', async ({ page }) => {

@@ -13,7 +13,9 @@ import {
   type ContactInput,
 } from '@/lib/contactSchema'
 import { privacyNotice } from '@/lib/data/content'
+import { isPlaceholder } from '@/lib/placeholder'
 import { site, telUrl, whatsappUrl } from '@/lib/data/site'
+import { confirmed } from '@/lib/placeholder'
 import { showReservations } from '@/lib/launch'
 import { NotConfiguredError, submitJson } from '@/lib/submit'
 import { HOURS } from '@/lib/hours'
@@ -240,7 +242,7 @@ export function ContactForm() {
       </div>
 
       <div className="sm:col-span-2 flex flex-col gap-4">
-        <p className="text-sm text-ink-muted">{privacyNotice}</p>
+        {!isPlaceholder(privacyNotice) && <p className="text-sm text-ink-muted">{privacyNotice}</p>}
         <Button
           type="submit"
           size="lg"
@@ -259,11 +261,16 @@ export function ContactForm() {
             The enquiry form is not connected yet. Please reach us directly:{' '}
             <a className="underline underline-offset-4" href={whatsappUrl()}>
               WhatsApp
-            </a>{' '}
-            or{' '}
-            <a className="underline underline-offset-4" href={telUrl()}>
-              call {site.phone.display}
             </a>
+            {confirmed(site.phone.display) && (
+              <>
+                {' '}
+                or{' '}
+                <a className="underline underline-offset-4" href={telUrl()}>
+                  call {site.phone.display}
+                </a>
+              </>
+            )}
             .
           </p>
         )}

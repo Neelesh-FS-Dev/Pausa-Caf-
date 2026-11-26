@@ -79,11 +79,23 @@ export const instagramPosts = [
 ]
 
 // TODO: replace with real reviews. Every quote is a placeholder.
-export const testimonials = [
-  { id: 't1', quote: 'TODO: real guest quote', name: 'TODO: guest name', rating: 5 },
-  { id: 't2', quote: 'TODO: real guest quote', name: 'TODO: guest name', rating: 5 },
-  { id: 't3', quote: 'TODO: real guest quote', name: 'TODO: guest name', rating: 4 },
+// Guest reviews from the Pausa Google listing, quoted as written. Names are shortened to initials.
+export const testimonials: { id: string; quote: string; name: string; rating?: number }[] = [
+  { id: 't1', quote: 'This is probably one of the most unique cafés I’ve come across in Baner or Balewadi in a long time.', name: 'Neeldana B., Local Guide' },
+  { id: 't2', quote: 'Hands down best Pizza I have tried in India.', name: 'Nirali P., Local Guide' },
+  { id: 't3', quote: 'Absolutely loved Pausa! Beautiful ambience, elegant interiors, and a lovely atmosphere.', name: 'Prachi J., Local Guide' },
+  { id: 't4', quote: 'A nice place to spend quality time with friends and family.', name: 'Abhijeet S.' },
+  { id: 't5', quote: 'Pizza base is too good made inhouse.', name: 'Swapnil D., Local Guide' },
 ]
+
+// The business’s own words, from its Google Business listing and Instagram bio
+export const ownWords = {
+  listing: 'At Pausa, we believe life deserves a moment to slow down. Inspired by the charm of little Italian streets, Pausa is a cosy Italian-inspired café in the green surroundings of Balewadi, Pune.',
+  instagramBio: 'A moment to slow down. Cozy European corner. Specialty coffee · Neapolitan pizza. All-Day Diner.',
+}
+
+export const neighbourhood =
+  'In the green surroundings of Balewadi, Pune, near Balewadi High Street. The listing places it near Balewadi Phata Metro Station.'
 
 export const storyValues = [
   { title: 'Slow coffee', body: 'TODO: copy. Each cup is made to order, without rushing it.' },
@@ -138,3 +150,31 @@ export const accessibilityNote =
 // TODO: owner to confirm the privacy notice: what the enquiry form collects, why, and how long it is kept.
 export const privacyNotice =
   'TODO: privacy notice. Owner to confirm what this form collects, why, and how long it is kept.'
+
+// The latest posts from @pausapune, as captioned on Instagram (captions cut short, linked in full)
+export const latestPosts = [
+  {
+    id: 'post-table',
+    date: '26 Nov 2026',
+    text: 'Some notifications can wait. A table full of good food can’t.',
+    url: 'https://www.instagram.com/p/DgMT5REsI3I/',
+  },
+  {
+    id: 'post-coffee',
+    date: '25 Nov 2026',
+    text: 'Great coffee is an expression of craft, from the selection of the bean to the precision of the roast.',
+    url: 'https://www.instagram.com/p/DgJ93c2DD-2/',
+  },
+  {
+    id: 'post-time',
+    date: '23 Nov 2026',
+    text: 'A little time away from the rush, surrounded by thoughtful details, beautifully crafted flavours and conversations that linger.',
+    url: 'https://www.instagram.com/p/DgFGHYGjNz5/',
+  },
+  {
+    id: 'post-cravings',
+    date: '18 Nov 2026',
+    text: 'Some cravings are simply too good to pause! Crunch into the perfectly crisp exterior and savour the mushroom filling.',
+    url: 'https://www.instagram.com/p/Df3_ldxC38f/',
+  },
+]

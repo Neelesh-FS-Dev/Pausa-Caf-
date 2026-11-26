@@ -51,7 +51,7 @@ test.describe('reduced motion', () => {
     await expect(page.locator('main h1')).toBeVisible()
     await expect(page.locator('video')).toHaveCount(0)
     await expect(page.getByRole('button', { name: /background video/ })).toHaveCount(0)
-    // The hero poster renders as an image in its place
-    await expect(page.locator('img[src$="hero-cosy-corner.webp"]').first()).toBeAttached()
+    // The hero's bowls are still images, so they render in place of any video
+    await expect(page.locator('.hero-coupe').first()).toBeAttached()
   })
 })

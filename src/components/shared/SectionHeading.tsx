@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { Script } from './Script'
 
 interface SectionHeadingProps {
   title: ReactNode
@@ -20,13 +19,13 @@ export function SectionHeading({
   return (
     <header
       className={cn(
-        'max-w-3xl',
-        align === 'center' ? 'mx-auto text-center' : 'mx-auto text-center md:mx-0 md:text-left',
+        'flex max-w-3xl flex-col items-center text-center',
+        align === 'center' ? 'mx-auto' : 'mx-auto md:mx-0 md:items-start md:text-left',
         className,
       )}
     >
-      <Heading className="text-4xl sm:text-5xl lg:text-6xl">{title}</Heading>
-      {script && <Script className="mt-3 block text-2xl sm:text-3xl">{script}</Script>}
+      {script && <p className="eyebrow mb-6">{script}</p>}
+      <Heading className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02]">{title}</Heading>
     </header>
   )
 }

@@ -100,10 +100,10 @@ test.describe('navigation and state', () => {
     await page.goto('/')
     await page
       .getByRole('navigation', { name: 'Primary' })
-      .getByRole('link', { name: 'Space' })
+      .getByRole('link', { name: 'The Experience' })
       .click()
     await expect(page).toHaveURL(/\/space$/)
-    await expect(page.getByRole('heading', { name: 'The space', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'The Experience', level: 1 })).toBeVisible()
   })
 
   test('back and forward return to the previous scroll position', async ({ page, isMobile }) => {
@@ -116,7 +116,7 @@ test.describe('navigation and state', () => {
 
     await page
       .getByRole('navigation', { name: 'Primary' })
-      .getByRole('link', { name: 'Menu' })
+      .getByRole('link', { name: 'The Menu' })
       .click()
     await expect(page).toHaveURL(/\/menu$/)
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeLessThan(20)
