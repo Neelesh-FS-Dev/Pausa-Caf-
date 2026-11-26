@@ -30,7 +30,7 @@ Run on the final code, after the last changes in this pass.
 
 ## Not done
 
-- **Lighthouse** scores and the production-build performance audit: not run. Do not quote scores.
+- **Lighthouse** (home page, production build, mobile simulation): Performance 59, Accessibility 100, Best Practices 100, SEO 100. The brief targets 90+ for performance and an LCP of 2.5 s or less. The measured LCP is 26.3 s. The largest element is the home banner's ring image, which loads five bowls and the ring from images.higgs.ai at 650 to 790 KB each. Fixing this means self-hosting and resizing those images, which changes the banner, so it is left for an explicit decision.
 - **Reference research** (brief §7, §8): the reference sites were not browsed. See `DESIGN_RESEARCH.md`.
 - **Three design passes** (brief §63): one visual pass was done on each changed area. Not a full three-pass review.
 - **Tablet at 820 px**: not captured on its own; 768 px and 844 px landscape were checked.
